@@ -28,6 +28,10 @@ button{cursor:pointer}
 header.band{background:var(--deep);color:#eef6f1;padding-bottom:0;padding-top:calc(clamp(20px,3.5vw,44px) + env(safe-area-inset-top));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand b{font-size:15px;letter-spacing:.02em;opacity:.8;font-weight:700}
+.brand{justify-content:flex-start;gap:16px}
+.themes{display:flex;gap:6px;align-items:center}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;padding:0;cursor:pointer;transition:transform .15s}
+.sw:hover{transform:scale(1.12)}.sw[aria-pressed=true]{border:3px solid #fff;box-shadow:0 0 0 2px #0004}
 .datebar{display:flex;align-items:center;gap:10px;margin:14px 0 18px;flex-wrap:wrap}
 .datebar h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;flex:1 1 260px}
 .datebar h1 small{display:block;font-size:15px;font-weight:600;opacity:.75;margin-top:6px}
@@ -149,7 +153,7 @@ button.hic{cursor:pointer}button.hic:hover{filter:brightness(1.1)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
 #fx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s cubic-bezier(.3,.6,.5,1) forwards}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
-@media(max-width:600px){.brand{display:none}.scene{width:140px;top:0}.datebar{margin-top:4px}.datebar{padding-right:0}.datebar h1{padding-right:140px}.hic{width:36px;height:36px}.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.brand b{display:none}.brand{min-height:30px}.sw{width:28px;height:28px}.scene{width:140px;top:0}.datebar{margin-top:4px}.datebar{padding-right:0}.datebar h1{padding-right:140px}.hic{width:36px;height:36px}.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.float,.drift,.tw,.chk svg,#fx i{animation:none!important}}
 .cg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -189,7 +193,7 @@ button.hic{cursor:pointer}button.hic:hover{filter:brightness(1.1)}
 <header class="band">
  <div class="wrap hwrap">
   <div class="scene" id="scene" aria-hidden="true"></div>
-  <div class="brand"><b>Daybook · habits, tasks &amp; spending</b></div>
+  <div class="brand"><b>Daybook · habits, tasks &amp; spending</b><div class="themes" id="themes" role="group" aria-label="Colour theme"></div></div>
   <div class="datebar">
    <h1 id="dtitle">Today</h1>
    <div class="dnav"><button class="nb" id="prev" aria-label="Previous day">‹</button>
@@ -363,7 +367,25 @@ const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z
 const photos=k=>Object.keys(docs).filter(d=>d.startsWith('photo-')&&docs[d]&&docs[d].date===k).map(d=>({id:d,...docs[d]})).sort((a,b)=>(a.at||0)-(b.at||0));
 function ring(done,total){const r=26,c=2*Math.PI*r,f=total?done/total:0;
  return `<svg viewBox="0 0 64 64" role="img" aria-label="${done} of ${total} habits done"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${total?Math.round(f*100)+'%':'–'}</text></svg>`}
+const THEMES={
+ pink:{n:'Pink',deep:['#a8285f','#4d1630'],main:['#d63f7f','#ff7eb3'],soft:['#fbe0ec','#3d1a2b'],hills:['#f6b3cf','#e886b0','#c4507f','#d9689a']},
+ forest:{n:'Forest',deep:['#0f3d2c','#0a2b1f'],main:['#1d7a50','#4cc489'],soft:['#d6efe2','#1b3f2f'],hills:['#5fae7c','#3d8f5f','#24683f','#2a7a4c']},
+ lavender:{n:'Lavender',deep:['#4b2f8a','#25184a'],main:['#7c4dcc','#b49cff'],soft:['#ece4fb','#2c2347'],hills:['#c3b0ee','#a184dc','#6f52b8','#8466c9']},
+ ocean:{n:'Ocean',deep:['#0d4a73','#082c45'],main:['#1f78b4','#5fb4ee'],soft:['#dcecf8','#132f44'],hills:['#86c6e4','#56a2d0','#2a6f9e','#3a85b5']},
+ sunset:{n:'Sunset',deep:['#a63f17','#4f1f0c'],main:['#d9602a','#ff9a62'],soft:['#fbe5d8','#3f2216'],hills:['#f4b985','#e69358','#b85f2c','#cf7440']},
+ midnight:{n:'Midnight',deep:['#1e2433','#0f131c'],main:['#4a6cf7','#8aa2ff'],soft:['#e3e8fb','#1e2540'],hills:['#8b98bd','#66739a','#3e4a6e','#4f5c80']}};
+const lsTheme=()=>{try{return localStorage.getItem('daybook-theme')}catch(e){return null}};
+const curTheme=()=>{const t=S().theme||lsTheme();return THEMES[t]?t:'forest'};
+function applyTheme(){
+ const k=curTheme();if(applyTheme.k===k)return;applyTheme.k=k;const th=THEMES[k],r=document.documentElement.style;
+ r.setProperty('--deep',`light-dark(${th.deep[0]},${th.deep[1]})`);r.setProperty('--green',`light-dark(${th.main[0]},${th.main[1]})`);r.setProperty('--greenSoft',`light-dark(${th.soft[0]},${th.soft[1]})`);
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=th.deep[0];
+ try{localStorage.setItem('daybook-theme',k)}catch(e){}
+ $('#themes').innerHTML=Object.entries(THEMES).map(([id,t])=>`<button class="sw" data-theme="${id}" style="background:linear-gradient(135deg,${t.main[0]} 50%,${t.deep[0]} 50%)" aria-pressed="${id===k}" aria-label="${t.n} theme" title="${t.n}"></button>`).join('');
+ scene.h=null;
+}
 function scene(){
+ const HL=THEMES[curTheme()].hills;
  const hr=new Date().getHours();const night=hr<5||hr>=19,eve=hr>=17&&hr<19,morn=hr>=5&&hr<11;
  const sky=night?['#0b1d33','#173a52']:eve?['#f08a5d','#f6c177']:morn?['#9fd8e8','#e6f4d8']:['#69b7e6','#bfe4f2'];
  const orb=night?'<g class="float"><circle cx="250" cy="48" r="20" fill="#f4f1de"/><circle cx="258" cy="42" r="18" fill="'+sky[0]+'"/></g>'+[[40,30],[90,18],[150,40],[200,22],[300,30],[120,62]].map(([x,y],i)=>`<circle class="tw" style="animation-delay:${i*.5}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')
@@ -371,10 +393,10 @@ function scene(){
  const cloud=night?'':'<g class="drift" opacity=".9"><ellipse cx="0" cy="40" rx="26" ry="10" fill="#fff"/><ellipse cx="14" cy="34" rx="16" ry="11" fill="#fff"/></g>';
  return `<svg viewBox="0 0 330 170" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><clipPath id="cp"><rect width="330" height="170" rx="22"/></clipPath></defs>
  <g clip-path="url(#cp)"><rect width="330" height="170" fill="url(#sk)"/>${orb}${cloud}
- <path d="M0 120 Q60 80 120 112 T240 100 T330 96 V170 H0z" fill="${night?'#1f4a3a':'#5fae7c'}"/>
- <path d="M0 140 Q80 110 160 136 T330 126 V170 H0z" fill="${night?'#143628':'#3d8f5f'}"/>
- <g fill="${night?'#0d2a1f':'#24683f'}"><path d="M48 142 l10-28 10 28z"/><path d="M62 146 l8-22 8 22z"/><path d="M262 136 l11-30 11 30z"/><rect x="56.5" y="142" width="3" height="8"/><rect x="271.5" y="136" width="3" height="8"/></g>
- <path d="M0 158 Q165 140 330 156 V170 H0z" fill="${night?'#0a2219':'#2a7a4c'}"/></g></svg>`}
+ <path d="M0 120 Q60 80 120 112 T240 100 T330 96 V170 H0z" fill="${HL[0]}"/>
+ <path d="M0 140 Q80 110 160 136 T330 126 V170 H0z" fill="${HL[1]}"/>
+ <g fill="${HL[2]}"><path d="M48 142 l10-28 10 28z"/><path d="M62 146 l8-22 8 22z"/><path d="M262 136 l11-30 11 30z"/><rect x="56.5" y="142" width="3" height="8"/><rect x="271.5" y="136" width="3" height="8"/></g>
+ <path d="M0 158 Q165 140 330 156 V170 H0z" fill="${HL[3]}"/>${night?'<rect y="70" width="330" height="100" fill="#000" opacity=".45"/>':''}</g></svg>`}
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night'}
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const fx=$('#fx');const cols=['#1d7a50','#4cc489','#ffb400','#e4572e','#2a7de1','#e0457b'];
  let h='';for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};--dx:${(Math.random()-.5)*160}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.35}s"></i>`;
@@ -473,6 +495,7 @@ function render(){
  const d=parse(sel),t=today();
  const rel=sel===t?'Today':sel===addDays(t,-1)?'Yesterday':sel===addDays(t,1)?'Tomorrow':'';
  $('#dtitle').innerHTML=esc(d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'<small>'+esc((sel===t?greet()+' · ':rel?rel+' · ':'')+d.getFullYear())+'</small>';
+ applyTheme();
  const sh=new Date().getHours();if(scene.h!==sh){scene.h=sh;$('#scene').innerHTML=scene()}
  $('#tod').hidden=sel===t;
  $('.datebar').style.display=v==='today'?'':'none';
@@ -672,6 +695,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.ttog)editTask(t.dataset.ttog,x=>{x.done=!x.done;if(x.done)x.doneAt=Date.now();else delete x.doneAt})
  else if(t.dataset.tmove)editTask(t.dataset.tmove,x=>{x.date=today()})
  else if(t.dataset.tf){tf=t.dataset.tf;rTasks()}
+ else if(t.dataset.theme){const st=structuredClone(S());st.theme=t.dataset.theme;put('settings',st);try{localStorage.setItem('daybook-theme',st.theme)}catch(e){}render()}
  else if(t.dataset.padd)$('#pfile').click()
  else if(t.dataset.ph)openLb(t.dataset.ph)
  else if(t.dataset.hicon){const h=structuredClone(H());const x=h.list.find(i=>i.id===t.dataset.hicon);if(x){const cur=hIcon(x);x.icon=HICONS[(HICONS.indexOf(cur)+1)%HICONS.length];put('habits',h);render()}}
