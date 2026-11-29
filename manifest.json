@@ -1,12 +1,12 @@
 {
-  "name": "Daybook",
-  "short_name": "Daybook",
-  "description": "Habits, tasks, spending and calendar in one app.",
+  "name": "All In One App",
+  "short_name": "All In One",
+  "description": "Habits, tasks, spending, calendar and photos in one app.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f3d2c",
-  "theme_color": "#0f3d2c",
+  "background_color": "#a8285f",
+  "theme_color": "#a8285f",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
