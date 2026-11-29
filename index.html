@@ -121,6 +121,36 @@ form.row input{flex:1 1 140px}
 #toast.show{transform:translateX(-50%);visibility:visible}
 #toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;padding:6px 12px;font-weight:700;min-height:36px}
 [hidden]{display:none!important}
+.hwrap{position:relative}
+.scene{position:absolute;right:0;top:0;width:clamp(150px,30vw,330px);aspect-ratio:330/170;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.datebar{padding-right:clamp(150px,31vw,340px)}
+.float{animation:float 6s ease-in-out infinite}.drift{animation:drift 22s linear infinite}.tw{animation:tw 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(380px)}}@keyframes tw{50%{opacity:.25}}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ring{width:64px;height:64px;flex:none}.ring svg{width:100%;height:100%;display:block}
+.ring circle{transition:stroke-dashoffset .5s ease}
+.hic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;border:0;padding:0}
+.hic svg{width:22px;height:22px}
+button.hic{cursor:pointer}button.hic:hover{filter:brightness(1.1)}
+.tag{display:inline-flex;align-items:center;gap:5px}.tag svg{width:13px;height:13px}
+.chk[aria-pressed=true] svg{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ph{aspect-ratio:1;border-radius:12px;border:0;padding:0;background:var(--soft) center/cover no-repeat;cursor:pointer;transition:transform .15s}
+.ph:hover{transform:scale(1.03)}
+.padd{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;align-content:center;gap:4px;color:var(--mute);font-size:13px;font-weight:700;cursor:pointer;background:transparent}
+.padd:hover{border-color:var(--green);color:var(--green)}.padd svg{width:26px;height:26px}
+.cday.hasph{background-size:cover;background-position:center;color:#fff;border-color:transparent}
+.cday.hasph .n{background:#0009;color:#fff}.cday.hasph .tk,.cday.hasph .sp{color:#fff;text-shadow:0 1px 3px #000;background:#0007;border-radius:6px;padding:0 4px;align-self:flex-start;max-width:100%}
+.lb{position:fixed;inset:0;background:#000e;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.lb img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain;border-radius:12px}
+.lbbar{display:flex;gap:8px;align-items:center;width:min(100%,720px);margin-top:12px;color:#fff;flex-wrap:wrap;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#fx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+@media(max-width:600px){.brand{display:none}.scene{width:140px;top:0}.datebar{margin-top:4px}.datebar{padding-right:0}.datebar h1{padding-right:140px}.hic{width:36px;height:36px}.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.float,.drift,.tw,.chk svg,#fx i{animation:none!important}}
 .cg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd{font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding:2px 0 4px}
@@ -157,7 +187,8 @@ form.row input{flex:1 1 140px}
 </head>
 <body>
 <header class="band">
- <div class="wrap">
+ <div class="wrap hwrap">
+  <div class="scene" id="scene" aria-hidden="true"></div>
   <div class="brand"><b>Daybook · habits, tasks &amp; spending</b></div>
   <div class="datebar">
    <h1 id="dtitle">Today</h1>
@@ -177,9 +208,7 @@ form.row input{flex:1 1 140px}
   <section id="v-today" class="grid">
    <div class="col">
     <div class="card">
-     <h2>Habits</h2>
-     <p class="sub" id="hsum">Tick what you did.</p>
-     <div class="meter"><i id="hmeter" style="width:0"></i></div>
+     <div class="chead"><div><h2>Habits</h2><p class="sub" id="hsum">Tick what you did.</p></div><div class="ring" id="hring"></div></div>
      <div id="hlist"></div>
      <form class="row" id="hform"><input id="hin" placeholder="Add a habit, e.g. Read 20 minutes" maxlength="60" aria-label="New habit"><button class="btn">Add</button></form>
     </div>
@@ -196,6 +225,7 @@ form.row input{flex:1 1 140px}
      <div id="elist" style="margin-top:10px"></div>
     </div>
    </div>
+   <div class="col">
    <div class="card">
     <h2>Tasks</h2>
     <p class="sub" id="tsum">Plan what needs doing.</p>
@@ -206,6 +236,12 @@ form.row input{flex:1 1 140px}
      <button class="btn">Add</button>
     </form>
     <div id="tlist"></div>
+   </div>
+   <div class="card">
+    <div class="chead"><div><h2>Moments</h2><p class="sub" id="psub">Add photos from this day.</p></div></div>
+    <div class="pgrid" id="pgrid"></div>
+    <input type="file" id="pfile" accept="image/*" multiple hidden>
+   </div>
    </div>
   </section>
 
@@ -281,6 +317,11 @@ form.row input{flex:1 1 140px}
   </details>
  </div>
 </footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+ <img id="lbimg" alt="">
+ <div class="lbbar"><span id="lbdate"></span><span style="flex:1"></span><button class="btn ghost" id="lbopen">Open day</button><button class="btn alt" id="lbdel">Delete</button><button class="btn" id="lbclose">Close</button></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" hidden>Undo</button></div>
 
 <script>
@@ -295,6 +336,56 @@ const today=()=>key(new Date());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const CATS={Food:'#e4572e',Transport:'#2a7de1',Bills:'#8a5cf6',Shopping:'#d99a00',Health:'#1f9d6b',Fun:'#e0457b',Education:'#0f8fa8',Other:'#7b8a83'};
 const SUGG=['Drink 8 glasses of water','Read 20 minutes','Exercise 30 minutes','Sleep before midnight','No sugar','Walk 5,000 steps'];
+const ICONS={
+ drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+ book:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2v-2zM8 8h6"/>',
+ run:'<circle cx="14" cy="4.5" r="1.8"/><path d="M6 21l3.5-6 3 2.5L14 12l3 3h3M9 10l3.5-2.5 3 2.5"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ star:'<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>',
+ leaf:'<path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15zM5 20l8-8"/>',
+ heart:'<path d="M12 20s-7.5-4.6-9.2-9.3A4.6 4.6 0 0 1 12 7.6a4.6 4.6 0 0 1 9.2 3.1C19.5 15.4 12 20 12 20z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+ pen:'<path d="M4 20h4L19.5 8.5l-4-4L4 16zM14 6l4 4"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9M12 7v2M12 15v2"/>',
+ fork:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 21V3c-2 1-3 4-3 7s1 3 3 3"/>',
+ bus:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17v3M16 17v3"/>',
+ bill:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',
+ bag:'<path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const ic=(n,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||ICONS.heart}</svg>`;
+const HICONS=['drop','book','run','moon','star','leaf','heart','sun','pen','coin'];
+const HCOL=['#1d7a50','#2a7de1','#e4572e','#7a5af5','#d18f00','#e0457b','#0f8fa8','#5b6b62'];
+function guessIcon(n){n=n.toLowerCase();return /water|drink|glass/.test(n)?'drop':/read|book|study|learn|quran/.test(n)?'book':/run|walk|exercis|gym|workout|step|yoga|cycl/.test(n)?'run':/sleep|bed|night/.test(n)?'moon':/pray|namaz|salah|meditat|dua/.test(n)?'star':/sugar|eat|veg|fruit|diet|food/.test(n)?'leaf':/write|journal|diary/.test(n)?'pen':/save|money|spend|budget/.test(n)?'coin':/wake|morning|sun/.test(n)?'sun':'heart'}
+const hIcon=(x,i)=>x.icon&&ICONS[x.icon]?x.icon:guessIcon(x.name);
+const hCol=(x,i)=>x.color||HCOL[i%HCOL.length];
+const CATI={Food:'fork',Transport:'bus',Bills:'bill',Shopping:'bag',Health:'heart',Fun:'star',Education:'book',Other:'coin'};
+const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:'';
+const photos=k=>Object.keys(docs).filter(d=>d.startsWith('photo-')&&docs[d]&&docs[d].date===k).map(d=>({id:d,...docs[d]})).sort((a,b)=>(a.at||0)-(b.at||0));
+function ring(done,total){const r=26,c=2*Math.PI*r,f=total?done/total:0;
+ return `<svg viewBox="0 0 64 64" role="img" aria-label="${done} of ${total} habits done"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${total?Math.round(f*100)+'%':'–'}</text></svg>`}
+function scene(){
+ const hr=new Date().getHours();const night=hr<5||hr>=19,eve=hr>=17&&hr<19,morn=hr>=5&&hr<11;
+ const sky=night?['#0b1d33','#173a52']:eve?['#f08a5d','#f6c177']:morn?['#9fd8e8','#e6f4d8']:['#69b7e6','#bfe4f2'];
+ const orb=night?'<g class="float"><circle cx="250" cy="48" r="20" fill="#f4f1de"/><circle cx="258" cy="42" r="18" fill="'+sky[0]+'"/></g>'+[[40,30],[90,18],[150,40],[200,22],[300,30],[120,62]].map(([x,y],i)=>`<circle class="tw" style="animation-delay:${i*.5}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')
+  :`<g class="float"><circle cx="${eve?250:morn?80:250}" cy="${eve?92:52}" r="24" fill="${eve?'#ffd38a':'#ffe27a'}"/><circle cx="${eve?250:morn?80:250}" cy="${eve?92:52}" r="34" fill="${eve?'#ffd38a':'#ffe27a'}" opacity=".25"/></g>`;
+ const cloud=night?'':'<g class="drift" opacity=".9"><ellipse cx="0" cy="40" rx="26" ry="10" fill="#fff"/><ellipse cx="14" cy="34" rx="16" ry="11" fill="#fff"/></g>';
+ return `<svg viewBox="0 0 330 170" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><clipPath id="cp"><rect width="330" height="170" rx="22"/></clipPath></defs>
+ <g clip-path="url(#cp)"><rect width="330" height="170" fill="url(#sk)"/>${orb}${cloud}
+ <path d="M0 120 Q60 80 120 112 T240 100 T330 96 V170 H0z" fill="${night?'#1f4a3a':'#5fae7c'}"/>
+ <path d="M0 140 Q80 110 160 136 T330 126 V170 H0z" fill="${night?'#143628':'#3d8f5f'}"/>
+ <g fill="${night?'#0d2a1f':'#24683f'}"><path d="M48 142 l10-28 10 28z"/><path d="M62 146 l8-22 8 22z"/><path d="M262 136 l11-30 11 30z"/><rect x="56.5" y="142" width="3" height="8"/><rect x="271.5" y="136" width="3" height="8"/></g>
+ <path d="M0 158 Q165 140 330 156 V170 H0z" fill="${night?'#0a2219':'#2a7a4c'}"/></g></svg>`}
+function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night'}
+function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const fx=$('#fx');const cols=['#1d7a50','#4cc489','#ffb400','#e4572e','#2a7de1','#e0457b'];
+ let h='';for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};--dx:${(Math.random()-.5)*160}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.35}s"></i>`;
+ fx.innerHTML=h;setTimeout(()=>{fx.innerHTML=''},2200)}
+async function compress(file,max,q){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  let out=c.toDataURL('image/jpeg',q);while(out.length>200000&&q>.35){q-=.1;out=c.toDataURL('image/jpeg',q)}return out}
+ finally{URL.revokeObjectURL(url)}}
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 let docs={},col=null,sel=today(),month=sel.slice(0,7);
@@ -309,7 +400,7 @@ const status=t=>{$('#status').textContent=t};
 
 /* ---------- storage: per-person private db, or this browser ---------- */
 const LS='daybook-v1';
-const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(docs))}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(docs));return true}catch(e){status('Storage is full — delete some photos to keep saving.');toast('Storage is full. Delete some photos.');return false}};
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){return{}}};
 const q={},busy={};
 function put(k,b){
@@ -362,13 +453,15 @@ function rate30(id){let n=0;for(let i=0;i<30;i++)if(isDone(id,addDays(today(),-i
 function toggle(id,k){
  if(k>today())return;
  const h=structuredClone(H());const a=h.done[k]||[];
+ const was=h.list.length&&h.list.every(x=>a.includes(x.id));
  h.done[k]=a.includes(id)?a.filter(x=>x!==id):[...a,id];
  if(!h.done[k].length)delete h.done[k];
  put('habits',h);render();
+ if(!was&&h.list.length&&h.list.every(x=>(h.done[k]||[]).includes(x.id))){celebrate();toast('All habits done — great work!')}
 }
 function addHabit(name){
  name=name.trim();if(!name)return;
- const h=structuredClone(H());h.list.push({id:uid(),name});put('habits',h);render();
+ const h=structuredClone(H());h.list.push({id:uid(),name,icon:guessIcon(name),color:HCOL[h.list.length%HCOL.length]});put('habits',h);render();
 }
 
 /* ---------- render ---------- */
@@ -379,20 +472,22 @@ function render(){
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const d=parse(sel),t=today();
  const rel=sel===t?'Today':sel===addDays(t,-1)?'Yesterday':sel===addDays(t,1)?'Tomorrow':'';
- $('#dtitle').innerHTML=esc(d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'<small>'+esc((rel?rel+' · ':'')+d.getFullYear())+'</small>';
+ $('#dtitle').innerHTML=esc(d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'<small>'+esc((sel===t?greet()+' · ':rel?rel+' · ':'')+d.getFullYear())+'</small>';
+ const sh=new Date().getHours();if(scene.h!==sh){scene.h=sh;$('#scene').innerHTML=scene()}
  $('#tod').hidden=sel===t;
  $('.datebar').style.display=v==='today'?'':'none';
+ $('#scene').hidden=v!=='today';
  ({today:rToday,calendar:rCalendar,habits:rHabits,tasks:rTasks,money:rMoney})[v]();
 }
 function rToday(){
  const h=H();const done=h.list.filter(x=>isDone(x.id,sel)).length;
  $('#hsum').textContent=h.list.length?`${done} of ${h.list.length} done${done===h.list.length?' — great work!':''}`:'Start with one or two small habits.';
- $('#hmeter').style.width=h.list.length?done/h.list.length*100+'%':'0';
- $('#hlist').innerHTML=h.list.length?h.list.map(x=>{
+ $('#hring').innerHTML=ring(done,h.list.length);
+ $('#hlist').innerHTML=h.list.length?h.list.map((x,i)=>{
   const on=isDone(x.id,sel),s=streak(x.id,sel);
   const dots=Array.from({length:7},(_,i)=>`<i class="${isDone(x.id,addDays(sel,i-6))?'on':''}"></i>`).join('');
   return `<div class="hrow"><button class="chk" data-tog="${esc(x.id)}" aria-pressed="${on}" ${sel>today()?'disabled':''} aria-label="Done: ${esc(x.name)}">${CHECK}</button>
-  <div class="hname">${esc(x.name)}<small>${s?s+'-day streak':'No streak yet'}</small></div><div class="dots" title="Last 7 days">${dots}</div></div>`}).join('')
+  <span class="hic" style="background:${hCol(x,i)}">${ic(hIcon(x,i))}</span><div class="hname">${esc(x.name)}<small>${s?s+'-day streak':'No streak yet'}</small></div><div class="dots" title="Last 7 days">${dots}</div></div>`}).join('')
   :`<p class="empty">No habits yet. Tap one to add it, or type your own below.</p><div class="chips">${SUGG.map(s=>`<button class="chip" data-sugg="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`;
  const items=exps(sel.slice(0,7)).filter(e=>e.date===sel);
  const tot=items.reduce((a,e)=>a+(+e.amt||0),0);
@@ -407,13 +502,17 @@ function rToday(){
  $('#tmeter').style.width=mine.length?dn/mine.length*100+'%':'0';
  const ord=a=>a.slice().sort((x,y)=>(x.done-y.done)||((y.pri==='high')-(x.pri==='high')));
  $('#tlist').innerHTML=(late.length?'<div class="tsec late">Left over</div>'+late.map(x=>tRow(x,true)).join('')+(mine.length?'<div class="tsec">This day</div>':''):'')+(mine.length?ord(mine).map(x=>tRow(x)).join(''):(late.length?'':'<p class="empty">Add the things you want to get done.</p>'));
+ const ps=photos(sel);
+ $('#psub').textContent=ps.length?`${ps.length} photo${ps.length>1?'s':''} from this day`:'Add photos from this day — a meal, a place, a receipt.';
+ $('#pgrid').innerHTML=pTiles(ps)+`<button class="padd" data-padd="1" aria-label="Add photo">${ic('camera')}Add photo</button>`;
 }
+const pTiles=ps=>ps.map(p=>{const u=okImg(p.th||p.src);return u?`<button class="ph" data-ph="${esc(p.id)}" style="background-image:url('${u}')" aria-label="View photo"></button>`:''}).join('');
 function tRow(x,showDate){
  const lbl=showDate||x.date<today()&&!x.done&&view()==='tasks'?`<small class="${!x.done&&x.date<today()?'late':''}">${esc(parse(x.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}</small>`:'';
  return `<div class="trow${x.done?' done':''}"><button class="chk t" data-ttog="${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="Done: ${esc(x.title)}">${CHECK}</button>
  <div class="ttl">${esc(x.title)}${lbl}</div>${x.pri==='high'?'<span class="hi">High</span>':''}${showDate?`<button class="mini" data-tmove="${esc(x.id)}">Move to today</button>`:''}<button class="x" data-tdel="${esc(x.id)}" aria-label="Delete task">×</button></div>`;
 }
-function eRow(e){const c=CATS[e.cat]||CATS.Other;return `<div class="erow"><span class="tag" style="background:${c}">${esc(e.cat)}</span><span class="enote">${esc(e.note||'')}</span><span class="amt">${esc(money(e.amt))}</span><button class="x" data-delx="${esc(e.id)}" data-m="${esc(e.date.slice(0,7))}" aria-label="Delete expense">×</button></div>`}
+function eRow(e){const c=CATS[e.cat]||CATS.Other;return `<div class="erow"><span class="tag" style="background:${c}">${ic(CATI[e.cat]||'coin',2.4)}${esc(e.cat)}</span><span class="enote">${esc(e.note||'')}</span><span class="amt">${esc(money(e.amt))}</span><button class="x" data-delx="${esc(e.id)}" data-m="${esc(e.date.slice(0,7))}" aria-label="Delete expense">×</button></div>`}
 const daySpend=k=>exps(k.slice(0,7)).filter(e=>e.date===k).reduce((a,e)=>a+(+e.amt||0),0);
 function rCalendar(){
  const d0=parse(cmonth+'-01');const t=today();
@@ -427,7 +526,8 @@ function rCalendar(){
   const k=addDays(first,i);const hd=n?h.list.filter(x=>isDone(x.id,k)).length:0;
   const tk=tasks.filter(x=>x.date===k),open=tk.filter(x=>!x.done).length,sp=daySpend(k);
   const lab=[parse(k).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),n&&k<=t?`${hd} of ${n} habits`:'',tk.length?`${open} open tasks`:'',sp?'spent '+money(sp):''].filter(Boolean).join(', ');
-  html+=`<button class="cday${k.slice(0,7)!==cmonth?' out':''}${k===t?' today':''}${k===sel?' sel':''}" data-cpick="${k}" aria-label="${esc(lab)}"><span class="n">${parse(k).getDate()}</span>`
+  const p0=photos(k)[0],pu=p0?okImg(p0.th||p0.src):'';
+  html+=`<button class="cday${k.slice(0,7)!==cmonth?' out':''}${k===t?' today':''}${k===sel?' sel':''}${pu?' hasph':''}" data-cpick="${k}" aria-label="${esc(lab)}"${pu?` style="background-image:linear-gradient(#0000,#0006),url('${pu}')"`:''}><span class="n">${parse(k).getDate()}</span>`
    +(n&&k<=t?`<span class="hb"><i style="width:${hd/n*100}%"></i></span>`:'')
    +(tk.length?`<span class="tk${open&&k<t?' late':''}">${open?open+' to do':'All done'}</span>`:'')
    +(sp?`<span class="sp">${esc(money(sp))}</span>`:'')
@@ -445,6 +545,7 @@ function rCday(){
   html+=`<div class="tsec">Habits · ${hd} of ${h.list.length}</div>`+h.list.map(x=>`<div class="trow"><button class="chk" data-tog="${esc(x.id)}" aria-pressed="${isDone(x.id,k)}" aria-label="Done: ${esc(x.name)}">${CHECK}</button><div class="ttl">${esc(x.name)}</div></div>`).join('')}
  html+=`<div class="tsec">Tasks${tk.length?' · '+tk.filter(x=>!x.done).length+' open':''}</div>`+(tk.length?tk.map(x=>tRow(x)).join(''):'<p class="empty">No tasks on this day.</p>')
   +`<form class="row" id="cform" style="margin:4px 0 0"><input id="cin" placeholder="Add a task for this day" maxlength="120" aria-label="New task for this day"><button class="btn">Add</button></form>`;
+ const cps=photos(k);if(cps.length)html+=`<div class="tsec">Moments · ${cps.length}</div><div class="pgrid">${pTiles(cps)}</div>`;
  html+=`<div class="tsec">Spending${sp?' · '+esc(money(sp)):''}</div>`+(ex.length?ex.map(eRow).join(''):'<p class="empty">Nothing spent.</p>');
  html+=`<button class="btn ghost" data-open="${k}" style="margin-top:14px;width:100%">Open this day</button>`;
  const c=$('#cday'),f=document.activeElement&&document.activeElement.id==='cin';c.innerHTML=html;if(f)$('#cin').focus();
@@ -457,7 +558,7 @@ function rHabits(){
  $('#hcards').innerHTML=h.list.map(x=>{
   let cells='';for(let i=0;i<84;i++){const k=addDays(first,i);const fut=k>t;
    cells+=`<button class="${isDone(x.id,k)?'on':''}${k===t?' sel':''}" ${fut?'disabled':''} data-cell="${esc(x.id)}" data-k="${k}" title="${k}" aria-label="${esc(x.name)} on ${k}"></button>`}
-  return `<div class="card hcard"><div><h2>${esc(x.name)}</h2><div class="stats"><span><b>${streak(x.id,t)}</b>current streak</span><span><b>${best(x.id)}</b>best streak</span><span><b>${rate30(x.id)}%</b>last 30 days</span></div></div>
+  return `<div class="card hcard"><div style="display:flex;gap:14px;align-items:flex-start"><button class="hic" data-hicon="${esc(x.id)}" style="background:${hCol(x,h.list.indexOf(x))};width:48px;height:48px" aria-label="Change icon for ${esc(x.name)}" title="Tap to change icon">${ic(hIcon(x))}</button><div><h2>${esc(x.name)}</h2><div class="stats"><span><b>${streak(x.id,t)}</b>current streak</span><span><b>${best(x.id)}</b>best streak</span><span><b>${rate30(x.id)}%</b>last 30 days</span></div></div></div>
   <button class="del" data-delh="${esc(x.id)}">Delete</button><div class="heat" role="group" aria-label="Last 12 weeks, Monday to Sunday">${cells}</div></div>`}).join('')+'<p class="sub">Each square is one day, Monday at the top. Tap a square to fix a missed tick.</p>';
 }
 function rTasks(){
@@ -546,6 +647,20 @@ function importText(txt){
  render();toast(`Backup restored (${n} item${n===1?'':'s'}).`,()=>{for(const k of Object.keys(d))put(k,before[k]||null);render()});
 }
 $('#bexp').onclick=exportData;
+$('#pfile').onchange=async e=>{
+ const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));e.target.value='';if(!fs.length)return;
+ status('Adding photo'+(fs.length>1?'s':'')+'…');
+ for(const f of fs){try{const src=await compress(f,1100,.75),th=await compress(f,240,.65);put('photo-'+uid(),{date:sel,src,th,at:Date.now()})}catch(err){toast('That photo could not be read. Try a JPEG or PNG.')}}
+ status(col?'Saved privately to your account.':IS_PWA?'Saved on this device.':'Saving in this browser only.');render();
+};
+let lbId=null;
+function openLb(id){const p=docs[id];const u=p&&okImg(p.src||p.th);if(!u)return;lbId=id;$('#lbimg').src=u;$('#lbdate').textContent=parse(p.date).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#lb').hidden=false;$('#lbclose').focus()}
+function closeLb(){$('#lb').hidden=true;$('#lbimg').removeAttribute('src');lbId=null}
+$('#lbclose').onclick=closeLb;
+$('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+$('#lbopen').onclick=()=>{const p=docs[lbId];closeLb();if(p){sel=p.date;location.hash='today';render()}};
+$('#lbdel').onclick=()=>{const id=lbId,before=docs[id];closeLb();put(id,null);render();toast('Photo deleted.',()=>{put(id,before);render()})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb()});
 $('#bfile').onchange=async e=>{const f=e.target.files[0];if(f)importText(await f.text());e.target.value=''};
 $('#bpbtn').onclick=()=>{const v=$('#bpaste').value.trim();if(v){importText(v);$('#bpaste').value=''}};
 function editTask(id,fn){const d=structuredClone(T());const x=d.items.find(i=>i.id===id);if(!x)return;fn(x,d);put('tasks',d);render()}
@@ -557,6 +672,9 @@ document.addEventListener('click',e=>{
  else if(t.dataset.ttog)editTask(t.dataset.ttog,x=>{x.done=!x.done;if(x.done)x.doneAt=Date.now();else delete x.doneAt})
  else if(t.dataset.tmove)editTask(t.dataset.tmove,x=>{x.date=today()})
  else if(t.dataset.tf){tf=t.dataset.tf;rTasks()}
+ else if(t.dataset.padd)$('#pfile').click()
+ else if(t.dataset.ph)openLb(t.dataset.ph)
+ else if(t.dataset.hicon){const h=structuredClone(H());const x=h.list.find(i=>i.id===t.dataset.hicon);if(x){const cur=hIcon(x);x.icon=HICONS[(HICONS.indexOf(cur)+1)%HICONS.length];put('habits',h);render()}}
  else if(t.dataset.cpick){sel=t.dataset.cpick;cmonth=sel.slice(0,7);render()}
  else if(t.dataset.tdel){const before=structuredClone(T());editTask(t.dataset.tdel,(x,d)=>{d.items=d.items.filter(i=>i.id!==x.id)});toast('Task deleted.',()=>{put('tasks',before);render()})}
  else if(t.dataset.open){flushNote();sel=t.dataset.open;location.hash='today';render()}
