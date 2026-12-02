@@ -125,6 +125,18 @@ form.row input{flex:1 1 140px}
 #toast.show{transform:translateX(-50%);visibility:visible}
 #toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;padding:6px 12px;font-weight:700;min-height:36px}
 [hidden]{display:none!important}
+.nlist{padding-top:6px;padding-bottom:6px}
+.nrow{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nlist .nrow:first-child{border-top:0}
+.nrow:hover b{color:var(--green)}
+.nrow svg{flex:none;color:var(--mute);margin-top:3px}
+.nnum{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.nrow .lt b{font-weight:700;line-height:1.35;font-size:15.5px}
+.nrow .lt span{display:flex;align-items:center;gap:6px;margin-top:4px}
+.nsrc{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.bn.news{background:linear-gradient(135deg,#e53935,#8e1b1b)}
+.bn .nh{font-size:clamp(16px,3.8vw,20px)!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
 .fgh{grid-column:1/-1;margin:6px 6px -4px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em}
 .fgh:first-child{margin-top:0}
 body[data-v^="f-"] main .wrap{max-width:760px}
@@ -703,6 +715,7 @@ function rHome(){
  const cards=[
   `<button class="bn" data-go="${n?'today':'habits'}"><div class="bring">${ring(hd,n).replace(/var\(--soft\)/,'#ffffff40').replace(/var\(--green\)/,'#fff')}</div><div class="bt"><small>HABITS TODAY</small><h3>${n?`${hd} of ${n} done`:'Build a habit'}</h3><p>${n?(best7?`Best streak running: ${best7} day${best7>1?'s':''}`:'Tick one off to start a streak'):'Small daily wins add up'}</p><span class="go">${n?'Open my day':'Add a habit'}</span></div></button>`,
   (()=>{const np=nextPrayer();return `<button class="bn pray" data-go="f-prayer"><div class="bring">${ic('mosque',1.6)}</div><div class="bt"><small>${L('Next prayer').toUpperCase()}</small><h3>${L(np.n)} · ${esc(fmtT(np.d))}</h3><p>${esc(until(np.d))} · ${esc(doc('prayer',{city:'Dhaka'}).city||'Dhaka')}</p><span class="go">${L('Prayer Times')}</span></div></button>`})(),
+  (()=>{const bn=S().lang==='bn',l=newsList(bn?'bn':'en'),x=l[0];return `<button class="bn news" data-go="f-news"><div class="bring">${ic('news',1.6)}</div><div class="bt"><small>${bn?'আজকের খবর':'TOP NEWS'}</small><h3 class="nh">${x?esc(x.t):(bn?'বাংলা ও ইংরেজি খবর':'Bangla & English headlines')}</h3><p>${x?esc(x.s||'')+(x.ts?' · '+esc(ago(x.ts)):''):(bn?'প্রতি ২ ঘণ্টায় আপডেট':'Updated every 2 hours')}</p><span class="go">${bn?'আরো খবর':'More news'}</span></div></button>`})(),
   `<button class="bn money" data-go="money"><div class="bt"><small>SPENT THIS MONTH</small><h3>${esc(money(mt))}</h3><p>${bud?(mt>bud?`Over budget by ${esc(money(mt-bud))}`:`${esc(money(bud-mt))} left of your budget`):'Set a monthly budget to track it'}</p>${bud?`<div class="bbar"><i style="width:${Math.min(100,mt/bud*100)}%"></i></div>`:''}<span class="go">See report</span></div></button>`,
   `<button class="bn task" data-go="tasks"><div class="bt"><small>${open.length?'NEXT UP':'TASKS'}</small><h3>${open.length?esc(open[0].title):'All clear!'}</h3><p>${open.length?`${open.length} open task${open.length>1?'s':''}${open[0].date<t?' · some overdue':''}`:'Nothing waiting — add something to plan'}</p><span class="go">${open.length?'View tasks':'Add a task'}</span></div></button>`,
   (()=>{const w=weekStats(t);return `<button class="bn week" data-go="f-week"><div class="bring">${ic('week',1.8)}</div><div class="bt"><small>${L('This Week').toUpperCase()}</small><h3>${w.n?w.hpct+'% habits':esc(money(w.spend))}</h3><p>${esc(money(w.spend))} spent · ${w.tdone} tasks done</p><span class="go">${S().lang==='bn'?'সারাংশ দেখুন':'See summary'}</span></div></button>`})(),
@@ -1013,7 +1026,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
 
 /* ===================== ALL-IN-ONE FEATURES ===================== */
 const BN={'Home':'হোম','Calendar':'ক্যালেন্ডার','Add':'যোগ','Tasks':'কাজ','Money':'টাকা','My Day':'আমার দিন','Habits':'অভ্যাস','Spending':'খরচ','Moments':'মুহূর্ত','Add Expense':'খরচ যোগ','Add Task':'কাজ যোগ','Reports':'রিপোর্ট','Search':'খুঁজুন','Themes':'থিম','Backup':'ব্যাকআপ','Profile':'প্রোফাইল','More soon':'আরো আসছে',
-'Prayer Times':'নামাজের সময়','Water':'পানি','Mood & Journal':'মুড ও ডায়েরি','Countdowns':'কাউন্টডাউন','Bills':'বিল','Lend & Borrow':'ধার-দেনা','Savings Goals':'সঞ্চয়','Income':'আয়','Budgets':'বাজেট','Notes':'নোট','Shopping':'বাজার তালিকা','Focus Timer':'ফোকাস টাইমার','Repeating':'নিয়মিত কাজ','Language':'ভাষা','App Lock':'অ্যাপ লক','This Week':'এই সপ্তাহ',
+'Prayer Times':'নামাজের সময়','Water':'পানি','Mood & Journal':'মুড ও ডায়েরি','Countdowns':'কাউন্টডাউন','Bills':'বিল','Lend & Borrow':'ধার-দেনা','Savings Goals':'সঞ্চয়','Income':'আয়','Budgets':'বাজেট','Notes':'নোট','Shopping':'বাজার তালিকা','Focus Timer':'ফোকাস টাইমার','Repeating':'নিয়মিত কাজ','Language':'ভাষা','App Lock':'অ্যাপ লক','This Week':'এই সপ্তাহ','News':'খবর',
 'See more':'আরো দেখুন','See less':'কম দেখুন','Quick actions':'দ্রুত কাজ','Today at a glance':'আজ এক নজরে','Daily life':'দৈনন্দিন','Productivity':'কাজের সহায়ক','App':'অ্যাপ','Tap to see this month':'এই মাসের খরচ দেখুন','All tasks':'সব কাজ','By day':'দিন অনুযায়ী','By category':'খাত অনুযায়ী','All expenses this month':'এই মাসের সব খরচ',
 'Fajr':'ফজর','Sunrise':'সূর্যোদয়','Dhuhr':'যোহর','Asr':'আসর','Maghrib':'মাগরিব','Isha':'এশা','Good morning':'শুভ সকাল','Good afternoon':'শুভ অপরাহ্ন','Good evening':'শুভ সন্ধ্যা','Good night':'শুভ রাত্রি','Open my day':'আমার দিন খুলুন','Next prayer':'পরবর্তী নামাজ','Add expense':'খরচ যোগ','Add task':'কাজ যোগ','Add photo':'ছবি যোগ','New habit':'নতুন অভ্যাস',
 'Daily':'প্রতিদিন','Weekly':'প্রতি সপ্তাহে','Monthly':'প্রতি মাসে','Great':'দারুণ','Good':'ভালো','Okay':'মোটামুটি','Low':'মন খারাপ','Rough':'খুব খারাপ','glasses':'গ্লাস','Start':'শুরু','Pause':'বিরতি','Reset':'রিসেট','Focus':'ফোকাস','Break':'বিরতি','Delete':'মুছুন','Save':'সংরক্ষণ','Paid':'পরিশোধিত','Mark paid':'পরিশোধ করুন','Clear bought':'কেনা মুছুন','Backup & restore':'ব্যাকআপ ও রিস্টোর','Profile & settings':'প্রোফাইল ও সেটিংস','Your name':'আপনার নাম','Colour theme':'রঙের থিম','Currency':'মুদ্রা','Quick add':'দ্রুত যোগ'};
@@ -1034,10 +1047,12 @@ Object.assign(ICONS,{
  repeat:'<path d="M17 2.5l3 3-3 3M4 11.5v-2a4 4 0 0 1 4-4h12M7 21.5l-3-3 3-3M20 12.5v2a4 4 0 0 1-4 4H4"/>',
  lang:'<path d="M4 5h9M8.5 3v2M5.5 5c.5 3.5 3 6.5 6.5 8M11.5 5c-.5 4-3.5 7.5-7.5 9M13 21l4-9 4 9M14.4 18h5.2"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
- week:'<path d="M4 20v-5M9 20V9M14 20v-7M19 20V5"/>'});
+ week:'<path d="M4 20v-5M9 20V9M14 20v-7M19 20V5"/>',
+ news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>'});
 const FEATS=[
  {id:'today',l:'My Day',i:'sun',go:'today',c:'#e0457b',g:'Daily life'},
  {id:'prayer',l:'Prayer Times',i:'mosque',go:'f-prayer',c:'#0f8f6b',g:'Daily life'},
+ {id:'news',l:'News',i:'news',go:'f-news',c:'#c62828',g:'Daily life'},
  {id:'habits',l:'Habits',i:'star',go:'habits',c:'#7a5af5',g:'Daily life'},
  {id:'water',l:'Water',i:'glass',go:'f-water',c:'#1e88e5',g:'Daily life'},
  {id:'mood',l:'Mood & Journal',i:'smile',go:'f-mood',c:'#f2a100',g:'Daily life'},
@@ -1066,7 +1081,7 @@ const FEATS=[
  {id:'backup',l:'Backup',i:'cloud',act:'backup',c:'#0f8fa8',g:'App'},
  {id:'profile',l:'Profile',i:'user',act:'settings',c:'#7a5af5',g:'App'},
  {id:'soon',l:'More soon',i:'plus',act:'soon',c:'',g:'App',ghost:1}];
-const TOP=['today','prayer','money','tasks','habits','bills','ledger','water'];
+const TOP=['today','prayer','news','money','tasks','habits','bills','ledger'];
 const GROUPS=['Daily life','Money','Productivity','App'];
 const fTitle=v=>{const f=FEATS.find(x=>x.go===v);return f?L(f.l):''};
 const ym=k=>k.slice(0,7);
@@ -1336,6 +1351,36 @@ lock:{html(){
  on(a){if(a==='set'||a==='change'){pinStage='set1';pinBuf=''}else if(a==='remove'){pinStage='remove';pinBuf=''}else if(a==='cancel'){pinStage='';pinBuf=''}else if(a==='now'){unlocked=false;rLock();return}rFeat()}}
 };
 FX.goals.submit=function(a,f){if(a==='add'){const n=f.n.value.trim(),t=num(f.t.value);if(!n||!(t>0))return;const G=clone(doc('goals',{items:[]}));G.items.push({id:uid(),name:n,target:t,saved:0});put('goals',G);rFeat()}else if(a==='dep')this.move(f.dataset.fxf.split(':')[2],num(f.a.value))};
+/* ---- news (headlines collected every 2 hours by a GitHub job) ---- */
+const NEWS_URLS=['https://raw.githubusercontent.com/fahadtasnia-design/Daybook/main/news.json','news.json'];
+const APP_URL='https://fahadtasnia-design.github.io/Daybook/';
+let NEWS=null,newsAt=0,newsErr=false,newsBusy=false,newsLang=null,newsSrc='All';
+try{const c=JSON.parse(localStorage.getItem('aio-news')||'null');if(c&&c.d){NEWS=c.d;newsAt=c.at||0}}catch(e){}
+async function loadNews(force){
+ if(newsBusy)return;if(!force&&NEWS&&Date.now()-newsAt<15*60000)return;newsBusy=true;if(view()==='f-news')rFeat();
+ let ok=false;
+ for(const u of NEWS_URLS){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Math.floor(Date.now()/60000):''),{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(d&&(Array.isArray(d.bn)||Array.isArray(d.en))){NEWS=d;newsAt=Date.now();ok=true;try{localStorage.setItem('aio-news',JSON.stringify({d,at:newsAt}))}catch(e){}break}}catch(e){}}
+ newsErr=!ok;newsBusy=false;const v=view();if(v==='f-news')rFeat();else if(v==='home')rHome();
+}
+const ago=ts=>{if(!ts)return '';const m=Math.max(0,Math.round((Date.now()/1000-ts)/60)),bn=S().lang==='bn';if(m<60)return bn?`${m.toLocaleString('bn-BD')} মিনিট আগে`:`${m} min ago`;const h=Math.round(m/60);if(h<48)return bn?`${h.toLocaleString('bn-BD')} ঘণ্টা আগে`:`${h} h ago`;const d=Math.round(h/24);return bn?`${d.toLocaleString('bn-BD')} দিন আগে`:`${d} days ago`};
+const safeUrl=u=>typeof u==='string'&&/^https?:\/\//.test(u)?u:'';
+const srcCol=s=>HCOL[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%HCOL.length];
+const newsList=lang=>((NEWS&&NEWS[lang])||[]).filter(x=>x&&typeof x.t==='string'&&safeUrl(x.u));
+FX.news={html(){
+ const bn=S().lang==='bn';if(!newsLang)newsLang=bn?'bn':'en';
+ const all=newsList(newsLang),srcs=['All',...new Set(all.map(x=>String(x.s||'')))].slice(0,10),list=newsSrc==='All'?all:all.filter(x=>x.s===newsSrc);
+ const upd=NEWS&&NEWS.updated?ago(NEWS.updated):'';
+ const head=`<div class="card"><div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><button data-fx="news:lang:bn" aria-pressed="${newsLang==='bn'}">বাংলা</button><button data-fx="news:lang:en" aria-pressed="${newsLang==='en'}">English</button></div>
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><p class="sub" style="margin:0;flex:1">${newsBusy?(bn?'খবর আনা হচ্ছে…':'Getting the latest headlines…'):upd?(bn?`সর্বশেষ আপডেট ${upd}`:`Updated ${upd}`):''}${newsErr&&NEWS?(bn?' · অফলাইন কপি':' · showing saved copy'):''}</p><button class="mini" data-fx="news:refresh" ${newsBusy?'disabled':''}>${bn?'রিফ্রেশ':'Refresh'}</button></div>
+ ${srcs.length>2?`<div class="chips" style="margin-top:10px">${srcs.map(s=>`<button class="cchip" data-fx="news:src:${esc(s)}" aria-pressed="${newsSrc===s}" style="${newsSrc===s?'background:var(--green);color:#fff;border-color:transparent':''}">${s==='All'?(bn?'সব':'All'):esc(s)}</button>`).join('')}</div>`:''}</div>`;
+ if(!NEWS&&newsErr)return head+`<div class="card"><p class="empty">${bn?'এখানে খবর লোড হচ্ছে না।':'News can’t load here.'} ${bn?'ফোনের অ্যাপে খবর দেখুন:':'Open the phone app to read the news:'}</p><p style="overflow-wrap:anywhere"><a href="${APP_URL}">${APP_URL}</a></p><p class="sub" style="margin:0">${bn?'নতুন হলে প্রথম খবর আসতে কয়েক মিনিট লাগতে পারে।':'If the news job was only just set up, the first headlines can take a few minutes to arrive.'}</p></div>`;
+ if(!NEWS)return head+`<div class="card"><p class="empty">${bn?'লোড হচ্ছে…':'Loading…'}</p></div>`;
+ return head+`<div class="card nlist">${list.length?list.map((x,i)=>`<a class="nrow" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener noreferrer"><span class="nnum">${(i+1).toLocaleString(LOC())}</span><div class="lt"><b>${esc(x.t)}</b><span><i class="nsrc" style="background:${srcCol(x.s)}"></i>${esc(x.s||'')}${x.ts?' · '+esc(ago(x.ts)):''}</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`).join(''):`<p class="empty">${bn?'কোন খবর নেই।':'No headlines right now.'}</p>`}</div>
+ <p class="sub" style="text-align:center">${bn?'শিরোনামে চাপ দিলে মূল সংবাদপত্রে খুলবে। প্রতি ২ ঘণ্টায় আপডেট হয়।':'Tap a headline to read it on the newspaper’s site. Updated every 2 hours.'}</p>`},
+ on(a,arg){if(a==='lang'){newsLang=arg;newsSrc='All';rFeat()}else if(a==='src'){newsSrc=arg;rFeat()}else if(a==='refresh')loadNews(true)}};
+window.addEventListener('hashchange',()=>{if(view()==='f-news')loadNews(false)});
+setTimeout(()=>loadNews(false),1500);
+
 function saveMood(k,v){const M=clone(doc('mood',{days:{}}));M.days=M.days||{};const e=M.days[k]||{};e.text=v;if(!v.trim()&&e.m==null)delete M.days[k];else M.days[k]=e;put('mood',M);lsh='';const s=$('#msaved');if(s)s.textContent=(S().lang==='bn'?'সংরক্ষিত ':'Saved ')+fmtT(new Date())}
 function flushMood(){if(moodTimer&&lsh){clearTimeout(moodTimer);const el=$('#mtext');if(el)saveMood(lsh,el.value);moodTimer=null}}
 function rFeat(){
