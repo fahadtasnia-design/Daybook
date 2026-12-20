@@ -13,9 +13,9 @@
    COLOUR and TYPE: deep forest band, fresh green for growth, tomato for money; Manrope throughout.
    LAYOUT: date strip and tabs in the band; two columns of cards on wide screens, one column on phones. */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f7f3,#0d1512);--card:light-dark(#ffffff,#16211c);--ink:light-dark(#13221b,#e6eee9);
---mute:light-dark(#5b6b62,#9db0a6);--line:light-dark(#dfe6e0,#26362f);--soft:light-dark(#eef3ef,#1c2a24);
---deep:light-dark(#0f3d2c,#0a2b1f);--green:light-dark(#1d7a50,#4cc489);--greenSoft:light-dark(#d6efe2,#1b3f2f);
+--bg:light-dark(#f6f6f8,#111115);--card:light-dark(#ffffff,#1b1b21);--ink:light-dark(#1c1c24,#ececf1);
+--mute:light-dark(#6b6b78,#a3a3b0);--line:light-dark(#e8e8ee,#2c2c35);--soft:light-dark(#f1f1f5,#24242c);
+--deep:light-dark(#a8285f,#4d1630);--green:light-dark(#d63f7f,#ff7eb3);--greenSoft:light-dark(#fbe0ec,#3d1a2b);
 --accent:light-dark(#d9482a,#ff7b55);--accentSoft:light-dark(#fbe3dc,#3b211a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -125,6 +125,18 @@ form.row input{flex:1 1 140px}
 #toast.show{transform:translateX(-50%);visibility:visible}
 #toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;padding:6px 12px;font-weight:700;min-height:36px}
 [hidden]{display:none!important}
+.fgrid .fic{width:62px;height:62px;background:light-dark(#f2f2f6,#26262e);box-shadow:inset 0 0 0 1px light-dark(#ececf1,#30303a)}
+.fgrid .fic svg{width:38px;height:38px}
+.feat{font-weight:600;color:light-dark(#2b2b35,#e5e5ec)}
+.feat.ghost .fic{background:transparent;box-shadow:none}
+.quick .qa i.qic{background:light-dark(#f2f2f6,#26262e);width:40px;height:40px}.quick .qa i.qic svg{width:26px;height:26px}
+.home .sheet{box-shadow:0 10px 30px #00000014;border-color:light-dark(#efeff3,#2c2c35)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;font-weight:700;font-size:14px}
+.tcard[aria-pressed=true]{border-color:var(--ink)}
+.tsw{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px #0002}
+@media(max-width:600px){.fgrid .fic{width:58px;height:58px}.fgrid .fic svg{width:35px;height:35px}.hhome .hbtn{width:42px;height:42px}.hhome{gap:8px}.who b{font-size:16px}}
+
 .nlist{padding-top:6px;padding-bottom:6px}
 .nrow{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .nlist .nrow:first-child{border-top:0}
@@ -353,10 +365,11 @@ button.hic{cursor:pointer}button.hic:hover{filter:brightness(1.1)}
  <div class="wrap hwrap">
   <div class="hhome" id="hhome">
    <button class="avatar" id="avatar" data-act="settings" aria-label="Profile and settings"></button>
-   <div class="who"><b id="uname">Welcome</b><button class="pill" id="peek"><span class="pico" id="peekc">৳</span><span id="peekt" data-t="Tap to see this month">Tap to see this month</span></button></div>
+   <div class="who"><b id="uname">Welcome</b><button class="pill" id="peek"><span class="pico" id="peekc">৳</span><span id="peekt" data-t="Tap to see this month">See spending</span></button></div>
    <span style="flex:1"></span>
    <button class="hbtn" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-   <button class="hbtn" data-act="settings" aria-label="Settings and themes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
+   <button class="hbtn" data-act="theme" aria-label="Change colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.1-.9-1.4-.9-2.4 0-.9.8-1.4 1.7-1.4H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10" cy="7" r="1.1" fill="currentColor"/><circle cx="14.5" cy="7" r="1.1" fill="currentColor"/></svg></button>
+   <button class="hbtn" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
   </div>
   <div class="hsub" id="hsub">
    <a class="hbtn back" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -558,6 +571,10 @@ const THEMES={
  lavender:{n:'Lavender',deep:['#4b2f8a','#25184a'],main:['#7c4dcc','#b49cff'],soft:['#ece4fb','#2c2347'],hills:['#c3b0ee','#a184dc','#6f52b8','#8466c9']},
  ocean:{n:'Ocean',deep:['#0d4a73','#082c45'],main:['#1f78b4','#5fb4ee'],soft:['#dcecf8','#132f44'],hills:['#86c6e4','#56a2d0','#2a6f9e','#3a85b5']},
  sunset:{n:'Sunset',deep:['#a63f17','#4f1f0c'],main:['#d9602a','#ff9a62'],soft:['#fbe5d8','#3f2216'],hills:['#f4b985','#e69358','#b85f2c','#cf7440']},
+ ruby:{n:'Ruby',deep:['#b3202a','#4a0f13'],main:['#e53935','#ff6b66'],soft:['#fde2e1','#3b1a1a'],hills:[]},
+ rose:{n:'Rose',deep:['#c2185b','#4a1028'],main:['#f06292','#ff94b8'],soft:['#fde4ee','#3a1a28'],hills:[]},
+ teal:{n:'Teal',deep:['#0b6e66','#06332f'],main:['#0f9d8f','#3fd1c0'],soft:['#d5f3ef','#123430'],hills:[]},
+ gold:{n:'Gold',deep:['#8f6300','#3d2a00'],main:['#d39200','#ffc94d'],soft:['#fff1cc','#3a2e10'],hills:[]},
  midnight:{n:'Midnight',deep:['#1e2433','#0f131c'],main:['#4a6cf7','#8aa2ff'],soft:['#e3e8fb','#1e2540'],hills:['#8b98bd','#66739a','#3e4a6e','#4f5c80']}};
 const lsTheme=()=>{try{return localStorage.getItem('daybook-theme')}catch(e){return null}};
 const curTheme=()=>{const t=S().theme||lsTheme();return THEMES[t]?t:'pink'};
@@ -702,7 +719,7 @@ function rHead(){
  if(!peekOn){$('#peekc').textContent=(st.cur||'৳').slice(0,2);}
 }
 let peekOn=0;
-function featHTML(f,i){return `<button class="feat${f.ghost?' ghost':''}" ${f.go?`data-go="${f.go}"`:`data-act="${f.act}"`}><span class="fic" style="${f.c?`color:${f.c}`:''}">${ic(f.i,2)}</span>${esc(L(f.l))}</button>`}
+function featHTML(f,i){return `<button class="feat${f.ghost?' ghost':''}" ${f.go?`data-go="${f.go}"`:`data-act="${f.act}"`}><span class="fic">${cic(f.id)||ic(f.i,2)}</span>${esc(L(f.l))}</button>`}
 function rHome(){
  $('#fgrid').innerHTML=fOpen?GROUPS.map(g=>`<h4 class="fgh">${L(g)}</h4>`+FEATS.filter(f=>f.g===g).map(featHTML).join('')).join(''):TOP.map(id=>featHTML(FEATS.find(f=>f.id===id))).join('');
  $('#fmore').setAttribute('aria-expanded',fOpen);$('#fmore span').textContent=L(fOpen?'See less':'See more');
@@ -723,8 +740,8 @@ function rHome(){
  const bw=$('#banners'),idx=Math.round(bw.scrollLeft/Math.max(1,bw.clientWidth));
  bw.innerHTML=cards.join('');bw.scrollLeft=idx*bw.clientWidth;
  $('#bdots').innerHTML=cards.map((_,i)=>`<button data-bdot="${i}" class="${i===idx?'on':''}" aria-label="Highlight ${i+1}"></button>`).join('');
- const Q=[['q:expense','Add expense','coin','#d9602a'],['q:task','Add task','check','#2a7de1'],['go:f-water','Water','glass','#1e88e5'],['photo','Add photo','camera','#d18f00'],['go:f-shop','Shopping','cart','#1d7a50'],['q:habit','New habit','star','#7a5af5'],['aibarta','AI Barta','spark','#6a3de8']];
- $('#quick').innerHTML=Q.map(([a,l,i,c])=>`<button class="qa" ${a.startsWith('go:')?`data-go="${a.slice(3)}"`:`data-act="${a}"`}><i style="background:${c}">${ic(i,2.2)}</i>${L(l)}</button>`).join('');
+ const Q=[['q:expense','Add expense','qexp'],['q:task','Add task','qtask'],['go:f-water','Water','water'],['photo','Add photo','moments'],['go:f-shop','Shopping','shop'],['q:habit','New habit','habits']];
+ $('#quick').innerHTML=Q.map(([a,l,i])=>`<button class="qa" ${a.startsWith('go:')?`data-go="${a.slice(3)}"`:`data-act="${a}"`}><i class="qic">${cic(i)}</i>${L(l)}</button>`).join('');
  const ts=T().items.filter(x=>x.date===t||(!x.done&&x.date<t)).sort((a,b)=>(a.done-b.done)||((b.pri==='high')-(a.pri==='high'))).slice(0,4);
  const sp=daySpend(t);
  $('#glance').innerHTML=`<div class="gl"><div class="ring">${ring(hd,n)}</div><div><b>${n?`${hd} of ${n} habits`:'No habits yet'}</b><span>${esc(money(sp))} spent today · ${open.length} task${open.length===1?'':'s'} open${(()=>{const u=unpaidBills(ym(t)).filter(b=>billDue(b,ym(t))<=addDays(t,3)).length;return u?` · ${u} bill${u>1?'s':''} due`:''})()}</span></div></div>`
@@ -905,7 +922,7 @@ $('#bexp').onclick=exportData;
 $('#fmore').onclick=()=>{fOpen=!fOpen;rHome()};
 $('#pforgot').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=S().lang==='bn'?'আবার চাপুন — লক সরানো হবে (ডেটা থাকবে)':'Tap again to remove the lock (your data stays)';setTimeout(()=>{delete b.dataset.arm;b.textContent='Forgot PIN?'},4000);return}const st=clone(S());delete st.pin;put('settings',st);unlocked=true;delete b.dataset.arm;b.textContent='Forgot PIN?';rLock();render()};
 $('#peek').onclick=()=>{if(peekOn)return;peekOn=1;const m=today().slice(0,7),mt=exps(m).reduce((a,e)=>a+(+e.amt||0),0);
- $('#peekt').textContent=(S().lang==='bn'?'এই মাসে: ':'This month: ')+money(mt);setTimeout(()=>{peekOn=0;$('#peekt').textContent=L('Tap to see this month');rHead()},4000)};
+ $('#peekt').textContent=(S().lang==='bn'?'এই মাসে: ':'This month: ')+money(mt);setTimeout(()=>{peekOn=0;$('#peekt').textContent=S().lang==='bn'?'খরচ দেখুন':'See spending';rHead()},4000)};
 $('#banners').addEventListener('scroll',()=>{const w=$('#banners');const i=Math.round(w.scrollLeft/Math.max(1,w.clientWidth));document.querySelectorAll('#bdots button').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(ev=>$('#banners').addEventListener(ev,()=>{bTouch=Date.now()},{passive:true}));
 function openSheet(mode,html){sheetMode=mode;$('#bs').innerHTML='<div class="grab"></div>'+html;$('#sbg').hidden=false}
@@ -917,10 +934,10 @@ function doAct(a){
  else if(a==='photo'){closeSheet();sel=today();$('#pfile').click()}
  else if(a==='search')openSearch();
  else if(a==='settings')openSettings();
+ else if(a==='theme')openTheme();
  else if(a==='backup'){closeSheet();location.hash='home';setTimeout(()=>$('#bfoot').scrollIntoView({behavior:'smooth'}),60)}
  else if(a==='avatar')$('#afile').click();
  else if(a==='lang'){const st=clone(S());st.lang=st.lang==='bn'?'en':'bn';put('settings',st);render();if(sheetMode==='settings')openSettings();toast(st.lang==='bn'?'ভাষা: বাংলা':'Language: English')}
- else if(a==='aibarta'){closeSheet();location.href='aibarta/'}
  else if(a==='soon')toast('More features coming — just ask Claude to add one!');
 }
 function openQuick(){
@@ -947,6 +964,8 @@ function doSearch(q){
  out.sort((a,b)=>b.d.localeCompare(a.d));
  $('#sres').innerHTML=out.length?out.slice(0,40).map(o=>`<button class="srow" data-sgo="${o.go}" data-sd="${esc(o.d)}">${o.html}</button>`).join(''):'<p class="empty">Nothing found.</p>';
 }
+function openTheme(){const k=curTheme();
+ openSheet('theme',`<h2>${L('Colour theme')}</h2><div class="tgrid">${Object.entries(THEMES).map(([id,t])=>`<button class="tcard" data-theme="${id}" aria-pressed="${id===k}"><span class="tsw" style="background:linear-gradient(150deg,${t.main[0]},${t.deep[0]})">${id===k?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span>${esc(t.n)}</button>`).join('')}</div><p class="sub" style="margin:14px 0 0">${S().lang==='bn'?'রঙ পুরো অ্যাপে বদলাবে। সাদা পটভূমি একই থাকবে।':'The colour changes across the whole app; the background stays white.'}</p>`)}
 function openSettings(){
  const st=S(),u=okImg(st.avatar),k=curTheme();
  openSheet('settings',`<h2>${L('Profile & settings')}</h2>
@@ -963,7 +982,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='slang'){const st=structuredClone(S());st.lang=e.target.value;put('settings',st);render();openSettings()}
  if(e.target.id==='scur'){const st=structuredClone(S());st.cur=e.target.value;put('settings',st);render()}
 });
-$('#afile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const a=await compress(f,240,.75);const st=structuredClone(S());st.avatar=a;put('settings',st);render();if(sheetMode==='settings')openSettings()}catch(err){toast('That photo could not be read.')}};
+$('#afile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const a=await compress(f,240,.75);const st=structuredClone(S());st.avatar=a;put('settings',st);render();if(sheetMode==='settings')openSettings();else if(sheetMode==='theme')openTheme()}catch(err){toast('That photo could not be read.')}};
 document.addEventListener('submit',e=>{
  if(e.target.id!=='qform')return;e.preventDefault();
  if(qmode==='expense'){const amt=parseFloat(($('#qamt').value||'').replace(/,/g,''));if(!(amt>0)){$('#qamt').focus();return}
@@ -1026,9 +1045,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-open][role=button]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
 
 /* ===================== ALL-IN-ONE FEATURES ===================== */
-const BN={'AI Barta':'এআই বার্তা','Home':'হোম','Calendar':'ক্যালেন্ডার','Add':'যোগ','Tasks':'কাজ','Money':'টাকা','My Day':'আমার দিন','Habits':'অভ্যাস','Spending':'খরচ','Moments':'মুহূর্ত','Add Expense':'খরচ যোগ','Add Task':'কাজ যোগ','Reports':'রিপোর্ট','Search':'খুঁজুন','Themes':'থিম','Backup':'ব্যাকআপ','Profile':'প্রোফাইল','More soon':'আরো আসছে',
+const BN={'Home':'হোম','Calendar':'ক্যালেন্ডার','Add':'যোগ','Tasks':'কাজ','Money':'টাকা','My Day':'আমার দিন','Habits':'অভ্যাস','Spending':'খরচ','Moments':'মুহূর্ত','Add Expense':'খরচ যোগ','Add Task':'কাজ যোগ','Reports':'রিপোর্ট','Search':'খুঁজুন','Themes':'থিম','Backup':'ব্যাকআপ','Profile':'প্রোফাইল','More soon':'আরো আসছে',
 'Prayer Times':'নামাজের সময়','Water':'পানি','Mood & Journal':'মুড ও ডায়েরি','Countdowns':'কাউন্টডাউন','Bills':'বিল','Lend & Borrow':'ধার-দেনা','Savings Goals':'সঞ্চয়','Income':'আয়','Budgets':'বাজেট','Notes':'নোট','Shopping':'বাজার তালিকা','Focus Timer':'ফোকাস টাইমার','Repeating':'নিয়মিত কাজ','Language':'ভাষা','App Lock':'অ্যাপ লক','This Week':'এই সপ্তাহ','News':'খবর',
-'See more':'আরো দেখুন','See less':'কম দেখুন','Quick actions':'দ্রুত কাজ','Today at a glance':'আজ এক নজরে','Daily life':'দৈনন্দিন','Productivity':'কাজের সহায়ক','App':'অ্যাপ','Tap to see this month':'এই মাসের খরচ দেখুন','All tasks':'সব কাজ','By day':'দিন অনুযায়ী','By category':'খাত অনুযায়ী','All expenses this month':'এই মাসের সব খরচ',
+'See more':'আরো দেখুন','See less':'কম দেখুন','Quick actions':'দ্রুত কাজ','Today at a glance':'আজ এক নজরে','Daily life':'দৈনন্দিন','Productivity':'কাজের সহায়ক','App':'অ্যাপ','Tap to see this month':'খরচ দেখুন','All tasks':'সব কাজ','By day':'দিন অনুযায়ী','By category':'খাত অনুযায়ী','All expenses this month':'এই মাসের সব খরচ',
 'Fajr':'ফজর','Sunrise':'সূর্যোদয়','Dhuhr':'যোহর','Asr':'আসর','Maghrib':'মাগরিব','Isha':'এশা','Good morning':'শুভ সকাল','Good afternoon':'শুভ অপরাহ্ন','Good evening':'শুভ সন্ধ্যা','Good night':'শুভ রাত্রি','Open my day':'আমার দিন খুলুন','Next prayer':'পরবর্তী নামাজ','Add expense':'খরচ যোগ','Add task':'কাজ যোগ','Add photo':'ছবি যোগ','New habit':'নতুন অভ্যাস',
 'Daily':'প্রতিদিন','Weekly':'প্রতি সপ্তাহে','Monthly':'প্রতি মাসে','Great':'দারুণ','Good':'ভালো','Okay':'মোটামুটি','Low':'মন খারাপ','Rough':'খুব খারাপ','glasses':'গ্লাস','Start':'শুরু','Pause':'বিরতি','Reset':'রিসেট','Focus':'ফোকাস','Break':'বিরতি','Delete':'মুছুন','Save':'সংরক্ষণ','Paid':'পরিশোধিত','Mark paid':'পরিশোধ করুন','Clear bought':'কেনা মুছুন','Backup & restore':'ব্যাকআপ ও রিস্টোর','Profile & settings':'প্রোফাইল ও সেটিংস','Your name':'আপনার নাম','Colour theme':'রঙের থিম','Currency':'মুদ্রা','Quick add':'দ্রুত যোগ'};
 const L=s=>S().lang==='bn'&&BN[s]?BN[s]:s;
@@ -1049,13 +1068,49 @@ Object.assign(ICONS,{
  lang:'<path d="M4 5h9M8.5 3v2M5.5 5c.5 3.5 3 6.5 6.5 8M11.5 5c-.5 4-3.5 7.5-7.5 9M13 21l4-9 4 9M14.4 18h5.2"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
  week:'<path d="M4 20v-5M9 20V9M14 20v-7M19 20V5"/>',
- news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>',
- spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>'});
+ news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>'});
+/* ---- colourful illustrated icons (48×48) ---- */
+const CI=(()=>{
+ const P='#E2136E',PL='#FFD6E8',Y='#FFC531',YD='#F59E0B',G='#1FB872',GL='#CFF5E3',GD='#0E8A52',B='#2F80ED',BL='#D7E7FF',O='#FF7A3D',OL='#FFE0D1',V='#8B5CF6',VL='#E8DEFF',T='#12B5A6',TL='#CCF4EF',D='#3A3D4D',W='#fff',R='#EF4444';
+ return {
+ today:`<rect x="7" y="11" width="34" height="30" rx="6" fill="${W}" stroke="${P}" stroke-width="2.4"/><path d="M7 17a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v3H7z" fill="${P}"/><rect x="14" y="6.5" width="3.4" height="9" rx="1.7" fill="${D}"/><rect x="30.6" y="6.5" width="3.4" height="9" rx="1.7" fill="${D}"/><circle cx="24" cy="30.5" r="5" fill="${Y}"/><path d="M24 22.5v1.8M24 36.7v1.8M16 30.5h1.8M30.2 30.5H32M18.3 24.8l1.3 1.3M28.4 34.9l1.3 1.3M18.3 36.2l1.3-1.3M28.4 26.1l1.3-1.3" stroke="${YD}" stroke-width="2" stroke-linecap="round"/>`,
+ prayer:`<path d="M9 41V27h24v14z" fill="${GL}" stroke="${G}" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 27c0-7.5 5.5-10.5 9-14 3.5 3.5 9 6.5 9 14z" fill="${G}"/><path d="M21 9.5v3.5" stroke="${G}" stroke-width="2.2" stroke-linecap="round"/><path d="M22.6 6.2a2.4 2.4 0 1 0 0 3.6 2 2 0 1 1 0-3.6z" fill="${Y}"/><path d="M18 41v-5.5a3 3 0 0 1 6 0V41z" fill="${GD}"/><rect x="35" y="17" width="5" height="24" rx="1" fill="${G}"/><path d="M34 17.5l3.5-6 3.5 6z" fill="${Y}"/><rect x="36.5" y="22" width="2" height="3" rx="1" fill="${W}"/>`,
+ news:`<path d="M35 15h5v21a5 5 0 0 1-5 5" fill="${BL}" stroke="${B}" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10h27v26a5 5 0 0 0 5 5H13a5 5 0 0 1-5-5z" fill="${W}" stroke="${B}" stroke-width="2.2" stroke-linejoin="round"/><rect x="12.5" y="15" width="18" height="8" rx="2" fill="${R}"/><path d="M12.5 28h18M12.5 32.5h18M12.5 37h11" stroke="${D}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`,
+ habits:`<path d="M15 9h18v9a9 9 0 0 1-18 0z" fill="${Y}" stroke="${YD}" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 12.5h-4.5a5 5 0 0 0 5 6.5M33 12.5h4.5a5 5 0 0 1-5 6.5" fill="none" stroke="${YD}" stroke-width="2.2" stroke-linecap="round"/><path d="M24 27v5.5" stroke="${YD}" stroke-width="3"/><rect x="16" y="32.5" width="16" height="7.5" rx="2.5" fill="${P}"/><path d="M24 12.3l1.6 3.2 3.5.5-2.6 2.4.7 3.5L24 20.2l-3.2 1.7.7-3.5-2.6-2.4 3.5-.5z" fill="${W}"/>`,
+ water:`<path d="M12 8h24l-3.2 30.6a3.2 3.2 0 0 1-3.2 2.9H18.4a3.2 3.2 0 0 1-3.2-2.9z" fill="${W}" stroke="${B}" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.7 21.5c3.5-2 6.8 1.6 10.3 0s6.8-2 10.3 0l-1.8 17a2.4 2.4 0 0 1-2.4 2.2h-12.2a2.4 2.4 0 0 1-2.4-2.2z" fill="#79B8FF"/><path d="M24 25.5c-2.3 3.2-3.4 4.8-3.4 6.4a3.4 3.4 0 0 0 6.8 0c0-1.6-1.1-3.2-3.4-6.4z" fill="${W}"/><path d="M16.5 12.5l.6 5" stroke="${BL}" stroke-width="2.2" stroke-linecap="round"/>`,
+ mood:`<circle cx="24" cy="24" r="16" fill="${Y}" stroke="${YD}" stroke-width="2.2"/><circle cx="18.2" cy="21" r="2.2" fill="${D}"/><circle cx="29.8" cy="21" r="2.2" fill="${D}"/><path d="M17.5 28a7.5 7.5 0 0 0 13 0" fill="none" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/><circle cx="14.5" cy="27.5" r="2.6" fill="${P}" opacity=".45"/><circle cx="33.5" cy="27.5" r="2.6" fill="${P}" opacity=".45"/>`,
+ countdown:`<path d="M13 7h22M13 41h22" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 7c0 9 8.5 11 8.5 17s-8.5 8-8.5 17h17c0-9-8.5-11-8.5-17s8.5-8 8.5-17z" fill="${W}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M18.5 12.5h11c-1 3.5-5.5 5.5-5.5 8.5 0-3-4.5-5-5.5-8.5zM17.5 39c1-4.5 6.5-6.5 6.5-9 0 2.5 5.5 4.5 6.5 9z" fill="${Y}"/>`,
+ calendar:`<rect x="7" y="11" width="34" height="30" rx="6" fill="${W}" stroke="${T}" stroke-width="2.4"/><path d="M7 17a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v3H7z" fill="${T}"/><rect x="14" y="6.5" width="3.4" height="9" rx="1.7" fill="${D}"/><rect x="30.6" y="6.5" width="3.4" height="9" rx="1.7" fill="${D}"/><g fill="${TL}"><rect x="12.5" y="24" width="5" height="4" rx="1"/><rect x="21.5" y="24" width="5" height="4" rx="1"/><rect x="12.5" y="31.5" width="5" height="4" rx="1"/><rect x="21.5" y="31.5" width="5" height="4" rx="1"/><rect x="30.5" y="31.5" width="5" height="4" rx="1"/></g><rect x="30.5" y="24" width="5" height="4" rx="1" fill="${P}"/>`,
+ moments:`<path d="M7 17a4 4 0 0 1 4-4h5l3-4.5h10l3 4.5h5a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z" fill="${P}"/><circle cx="24" cy="26" r="9" fill="${W}"/><circle cx="24" cy="26" r="6" fill="${B}"/><circle cx="21.8" cy="23.8" r="1.8" fill="${W}"/><rect x="33" y="17" width="4.5" height="3" rx="1.5" fill="${Y}"/>`,
+ money:`<path d="M9 16a4 4 0 0 1 4-4h20l2 4z" fill="${YD}"/><rect x="7" y="15" width="34" height="25" rx="5" fill="${O}"/><path d="M41 22h-8.5a4.5 4.5 0 0 0 0 9H41z" fill="${OL}"/><circle cx="32.8" cy="26.5" r="2" fill="${O}"/><circle cx="17" cy="11.5" r="6" fill="${Y}" stroke="${YD}" stroke-width="1.6"/><path d="M17 8.8v5.4" stroke="${YD}" stroke-width="1.8" stroke-linecap="round"/>`,
+ qexp:`<circle cx="21" cy="25" r="14" fill="${Y}" stroke="${YD}" stroke-width="2.2"/><circle cx="21" cy="25" r="9.5" fill="none" stroke="${YD}" stroke-width="1.6" opacity=".6"/><path d="M18 20.5h4.2a2.6 2.6 0 0 1 0 5.2H18h5a2.6 2.6 0 0 1 0 5.2h-5M18 18.5v14.5" fill="none" stroke="${YD}" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="13" r="7.5" fill="${G}"/><path d="M36 9.5v7M32.5 13h7" stroke="${W}" stroke-width="2.4" stroke-linecap="round"/>`,
+ income:`<path d="M18 14l-3-6h18l-3 6z" fill="${GD}"/><path d="M18 14h12c6 5 10 11 10 17a10 10 0 0 1-10 10H18A10 10 0 0 1 8 31c0-6 4-12 10-17z" fill="${G}"/><rect x="16" y="12.5" width="16" height="3.5" rx="1.75" fill="${Y}"/><path d="M21 23.5h4.2a2.6 2.6 0 0 1 0 5.2H21h5a2.6 2.6 0 0 1 0 5.2h-5M21 21.5V36" fill="none" stroke="${W}" stroke-width="2.2" stroke-linecap="round"/>`,
+ bills:`<path d="M11 7h26v34l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3L11 41z" fill="${W}" stroke="${V}" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 14h16M16 19.5h10" stroke="${D}" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M26.5 22l-6 8h4.5l-2 7 6.5-9h-4.6l1.6-6z" fill="${Y}" stroke="${YD}" stroke-width="1" stroke-linejoin="round"/>`,
+ ledger:`<circle cx="16" cy="17" r="8.5" fill="${Y}" stroke="${YD}" stroke-width="2"/><circle cx="32" cy="31" r="8.5" fill="${GL}" stroke="${G}" stroke-width="2"/><path d="M27 9.5h6a4 4 0 0 1 4 4v4" fill="none" stroke="${P}" stroke-width="2.6" stroke-linecap="round"/><path d="M34 15l3 3 3-3" fill="none" stroke="${P}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 38.5h-6a4 4 0 0 1-4-4v-4" fill="none" stroke="${B}" stroke-width="2.6" stroke-linecap="round"/><path d="M14 33l-3-3-3 3" fill="none" stroke="${B}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 13.5v7M32 27.5v7" stroke="${D}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`,
+ goals:`<path d="M38 22c-1-6-7-10-15-10-9 0-15 6-15 13 0 4 2 7 5 9v6h5.5v-3.5h8V40H32v-6c2-1.2 3.5-2.8 4.3-4.8H40v-7z" fill="${P}"/><path d="M14 13.5l-3-4.5 6 2" fill="${P}"/><circle cx="31" cy="21.5" r="1.6" fill="${D}"/><rect x="19" y="13.8" width="9" height="2.4" rx="1.2" fill="#B80D58"/><circle cx="23.5" cy="6.5" r="4.5" fill="${Y}" stroke="${YD}" stroke-width="1.6"/>`,
+ budgets:`<path d="M22 8.5a16 16 0 1 0 17.5 17.5H22z" fill="${B}"/><path d="M22 26H39.5a16 16 0 0 1-9 13.6z" fill="${Y}"/><path d="M26 5a16 16 0 0 1 15 15H26z" fill="${P}"/>`,
+ reports:`<path d="M8 40h32" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="27" width="6" height="13" rx="2" fill="${B}"/><rect x="21" y="20" width="6" height="20" rx="2" fill="${G}"/><rect x="31" y="13" width="6" height="27" rx="2" fill="${O}"/><path d="M10 22l9-8 7 5 12-11" fill="none" stroke="${P}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="8" r="2.4" fill="${P}"/>`,
+ tasks:`<rect x="9" y="9" width="30" height="33" rx="5" fill="${B}"/><rect x="13" y="13" width="22" height="25.5" rx="3" fill="${W}"/><rect x="17" y="6" width="14" height="7" rx="3" fill="${D}"/><path d="M16.5 20.5l2 2 3.5-3.5M16.5 29.5l2 2 3.5-3.5" fill="none" stroke="${G}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21.5h6.5M25 30.5h6.5" stroke="${D}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`,
+ qtask:`<rect x="8" y="8" width="26" height="32" rx="4" fill="${YD}" opacity=".25"/><rect x="8" y="8" width="26" height="32" rx="4" fill="none" stroke="${YD}" stroke-width="2.2"/><path d="M13 16h16M13 22h12M13 28h8" stroke="${D}" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M38.5 18.5l3 3L28 35l-4.3 1.3L25 32z" fill="${O}" stroke="#C2410C" stroke-width="1.4" stroke-linejoin="round"/><path d="M36 21l3 3" stroke="#C2410C" stroke-width="1.4"/>`,
+ repeat:`<path d="M10 22a14 14 0 0 1 24-8.5" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path d="M36.5 7.5v8h-8" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 26a14 14 0 0 1-24 8.5" fill="none" stroke="${P}" stroke-width="4" stroke-linecap="round"/><path d="M11.5 40.5v-8h8" fill="none" stroke="${P}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3.5" fill="${Y}"/>`,
+ notes:`<rect x="11" y="7" width="28" height="34" rx="4" fill="${Y}"/><rect x="15" y="7" width="24" height="34" rx="3" fill="#FFE08A"/><path d="M20 16h14M20 22h14M20 28h9" stroke="${YD}" stroke-width="2.2" stroke-linecap="round"/><g fill="${D}"><rect x="8" y="12" width="7" height="3" rx="1.5"/><rect x="8" y="20" width="7" height="3" rx="1.5"/><rect x="8" y="28" width="7" height="3" rx="1.5"/></g><path d="M31 41l8-8v5a3 3 0 0 1-3 3z" fill="${YD}"/>`,
+ shop:`<path d="M5 9h5l4.2 21.5h21L39 15H12" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 15H39l-3.8 15.5h-21z" fill="${G}"/><path d="M17 20.5h17M18 25.5h15" stroke="${W}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><circle cx="17" cy="37.5" r="3" fill="${P}"/><circle cx="32" cy="37.5" r="3" fill="${P}"/><circle cx="28" cy="10" r="4" fill="${O}"/><path d="M28 6l1.5-2" stroke="${G}" stroke-width="1.8" stroke-linecap="round"/>`,
+ focus:`<circle cx="24" cy="26" r="14" fill="${W}" stroke="${P}" stroke-width="3"/><path d="M8.5 13.5a6 6 0 0 1 9-5M39.5 13.5a6 6 0 0 0-9-5" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/><path d="M24 18.5V26l5 3" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 39l-2.5 3M34 39l2.5 3" stroke="${P}" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="1.8" fill="${P}"/>`,
+ week:`<rect x="7" y="9" width="34" height="32" rx="6" fill="${VL}"/><path d="M7 15a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v2H7z" fill="${V}"/><rect x="13" y="28" width="4.5" height="8" rx="1.5" fill="${V}"/><rect x="21.75" y="23" width="4.5" height="13" rx="1.5" fill="${P}"/><rect x="30.5" y="25.5" width="4.5" height="10.5" rx="1.5" fill="${Y}"/>`,
+ search:`<circle cx="20.5" cy="20.5" r="11.5" fill="${BL}" stroke="${B}" stroke-width="3"/><path d="M15.5 17.5a6 6 0 0 1 5-4" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round"/><path d="M29 29l10 10" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`,
+ themes:`<path d="M24 7a17 17 0 1 0 0 34c2.3 0 3.4-1.5 3.4-3.2 0-2.1-1.7-2.7-1.7-4.6 0-1.7 1.5-2.7 3.3-2.7H33a8 8 0 0 0 8-8C41 13.7 33.4 7 24 7z" fill="${OL}" stroke="${O}" stroke-width="2"/><circle cx="14.5" cy="22" r="3.2" fill="${P}"/><circle cx="19.5" cy="14" r="3.2" fill="${Y}"/><circle cx="28.5" cy="13.5" r="3.2" fill="${G}"/><circle cx="34.5" cy="20" r="3.2" fill="${B}"/><circle cx="16.5" cy="31" r="3.2" fill="${V}"/>`,
+ lang:`<path d="M6 11a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-9l-6 5v-5h-1a4 4 0 0 1-4-4z" fill="${B}"/><text x="18" y="21.5" text-anchor="middle" font-size="13" font-weight="800" fill="${W}" font-family="Arial,sans-serif">A</text><path d="M42 25a4 4 0 0 0-4-4H22a4 4 0 0 0-4 4v9a4 4 0 0 0 4 4h9l6 5v-5h1a4 4 0 0 0 4-4z" fill="${P}"/><text x="30" y="34.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="${W}" font-family="'Hind Siliguri',sans-serif">অ</text>`,
+ lock:`<path d="M15 21v-5a9 9 0 0 1 18 0v5" fill="none" stroke="#8A8FA3" stroke-width="4"/><rect x="9" y="20" width="30" height="22" rx="6" fill="${Y}"/><rect x="9" y="20" width="30" height="5" rx="2.5" fill="${YD}" opacity=".5"/><circle cx="24" cy="30" r="3.2" fill="${D}"/><path d="M24 31.5v4.5" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`,
+ backup:`<path d="M14 37a8 8 0 0 1-1.2-15.9A11 11 0 0 1 34 18.5a8.5 8.5 0 0 1 1 18.5z" fill="${T}"/><path d="M24 33V22M19.5 26.5L24 22l4.5 4.5" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ profile:`<circle cx="24" cy="24" r="17" fill="${VL}"/><circle cx="24" cy="19" r="6.5" fill="${V}"/><path d="M12.5 36a12 12 0 0 1 23 0 17 17 0 0 1-23 0z" fill="${V}"/>`,
+ soon:`<circle cx="24" cy="24" r="15" fill="none" stroke="#B5B8C6" stroke-width="2.4" stroke-dasharray="4 4"/><path d="M24 17v14M17 24h14" stroke="#9095A8" stroke-width="3" stroke-linecap="round"/>`
+ }})();
+const cic=id=>CI[id]?`<svg viewBox="0 0 48 48" aria-hidden="true">${CI[id]}</svg>`:'';
+
 const FEATS=[
  {id:'today',l:'My Day',i:'sun',go:'today',c:'#e0457b',g:'Daily life'},
  {id:'prayer',l:'Prayer Times',i:'mosque',go:'f-prayer',c:'#0f8f6b',g:'Daily life'},
  {id:'news',l:'News',i:'news',go:'f-news',c:'#c62828',g:'Daily life'},
- {id:'aibarta',l:'AI Barta',i:'spark',act:'aibarta',c:'#6a3de8',g:'Daily life'},
  {id:'habits',l:'Habits',i:'star',go:'habits',c:'#7a5af5',g:'Daily life'},
  {id:'water',l:'Water',i:'glass',go:'f-water',c:'#1e88e5',g:'Daily life'},
  {id:'mood',l:'Mood & Journal',i:'smile',go:'f-mood',c:'#f2a100',g:'Daily life'},
@@ -1084,7 +1139,7 @@ const FEATS=[
  {id:'backup',l:'Backup',i:'cloud',act:'backup',c:'#0f8fa8',g:'App'},
  {id:'profile',l:'Profile',i:'user',act:'settings',c:'#7a5af5',g:'App'},
  {id:'soon',l:'More soon',i:'plus',act:'soon',c:'',g:'App',ghost:1}];
-const TOP=['today','aibarta','prayer','news','money','tasks','habits','bills'];
+const TOP=['today','prayer','news','money','tasks','habits','bills','ledger'];
 const GROUPS=['Daily life','Money','Productivity','App'];
 const fTitle=v=>{const f=FEATS.find(x=>x.go===v);return f?L(f.l):''};
 const ym=k=>k.slice(0,7);
@@ -1396,7 +1451,7 @@ function rFeat(){
  if(aid){const el=document.getElementById(aid);if(el){if(keep[aid]&&(el.tagName==='TEXTAREA'||el.type==='search'))el.value=keep[aid][0];el.focus();try{el.setSelectionRange(keep[aid][1],keep[aid][2])}catch(e){}}}
  rFeat.clear=false;
 }
-function applyLang(){document.documentElement.lang=S().lang==='bn'?'bn':'en';document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=L(el.dataset.t)})}
+function applyLang(){document.documentElement.lang=S().lang==='bn'?'bn':'en';document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=el.dataset.t==='Tap to see this month'&&S().lang!=='bn'?'See spending':L(el.dataset.t)})}
 setInterval(()=>{focusTick();const v=view();if(v==='f-focus'&&FS.running&&!$('#feat').contains(document.activeElement))rFeat();if(v==='f-prayer'&&Date.now()%30000<1000)rFeat()},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else{if(S().pin&&hiddenAt&&Date.now()-hiddenAt>60000){unlocked=false;rLock()}focusTick();render()}});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.fxf)return;e.preventDefault();const[k,a]=f.dataset.fxf.split(':');if(FX[k]&&FX[k].submit){rFeat.clear=true;FX[k].submit(a,f)}});
