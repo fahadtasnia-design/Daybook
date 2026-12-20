@@ -740,7 +740,7 @@ function rHome(){
  const bw=$('#banners'),idx=Math.round(bw.scrollLeft/Math.max(1,bw.clientWidth));
  bw.innerHTML=cards.join('');bw.scrollLeft=idx*bw.clientWidth;
  $('#bdots').innerHTML=cards.map((_,i)=>`<button data-bdot="${i}" class="${i===idx?'on':''}" aria-label="Highlight ${i+1}"></button>`).join('');
- const Q=[['q:expense','Add expense','qexp'],['q:task','Add task','qtask'],['go:f-water','Water','water'],['photo','Add photo','moments'],['go:f-shop','Shopping','shop'],['q:habit','New habit','habits']];
+ const Q=[['q:expense','Add expense','qexp'],['q:task','Add task','qtask'],['go:f-water','Water','water'],['photo','Add photo','moments'],['go:f-shop','Shopping','shop'],['q:habit','New habit','habits'],['aibarta','AI Barta','aibarta']];
  $('#quick').innerHTML=Q.map(([a,l,i])=>`<button class="qa" ${a.startsWith('go:')?`data-go="${a.slice(3)}"`:`data-act="${a}"`}><i class="qic">${cic(i)}</i>${L(l)}</button>`).join('');
  const ts=T().items.filter(x=>x.date===t||(!x.done&&x.date<t)).sort((a,b)=>(a.done-b.done)||((b.pri==='high')-(a.pri==='high'))).slice(0,4);
  const sp=daySpend(t);
@@ -938,6 +938,7 @@ function doAct(a){
  else if(a==='backup'){closeSheet();location.hash='home';setTimeout(()=>$('#bfoot').scrollIntoView({behavior:'smooth'}),60)}
  else if(a==='avatar')$('#afile').click();
  else if(a==='lang'){const st=clone(S());st.lang=st.lang==='bn'?'en':'bn';put('settings',st);render();if(sheetMode==='settings')openSettings();toast(st.lang==='bn'?'ভাষা: বাংলা':'Language: English')}
+ else if(a==='aibarta'){closeSheet();if(IS_PWA)location.href='aibarta/';else{const l=document.createElement('a');l.href='https://claude.ai/artifact/E8PgRcjgdFg42MbpSm2HDg';l.target='_blank';l.rel='noopener noreferrer';document.body.appendChild(l);l.click();l.remove()}}
  else if(a==='soon')toast('More features coming — just ask Claude to add one!');
 }
 function openQuick(){
@@ -1045,7 +1046,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-open][role=button]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
 
 /* ===================== ALL-IN-ONE FEATURES ===================== */
-const BN={'Home':'হোম','Calendar':'ক্যালেন্ডার','Add':'যোগ','Tasks':'কাজ','Money':'টাকা','My Day':'আমার দিন','Habits':'অভ্যাস','Spending':'খরচ','Moments':'মুহূর্ত','Add Expense':'খরচ যোগ','Add Task':'কাজ যোগ','Reports':'রিপোর্ট','Search':'খুঁজুন','Themes':'থিম','Backup':'ব্যাকআপ','Profile':'প্রোফাইল','More soon':'আরো আসছে',
+const BN={'AI Barta':'এআই বার্তা','Home':'হোম','Calendar':'ক্যালেন্ডার','Add':'যোগ','Tasks':'কাজ','Money':'টাকা','My Day':'আমার দিন','Habits':'অভ্যাস','Spending':'খরচ','Moments':'মুহূর্ত','Add Expense':'খরচ যোগ','Add Task':'কাজ যোগ','Reports':'রিপোর্ট','Search':'খুঁজুন','Themes':'থিম','Backup':'ব্যাকআপ','Profile':'প্রোফাইল','More soon':'আরো আসছে',
 'Prayer Times':'নামাজের সময়','Water':'পানি','Mood & Journal':'মুড ও ডায়েরি','Countdowns':'কাউন্টডাউন','Bills':'বিল','Lend & Borrow':'ধার-দেনা','Savings Goals':'সঞ্চয়','Income':'আয়','Budgets':'বাজেট','Notes':'নোট','Shopping':'বাজার তালিকা','Focus Timer':'ফোকাস টাইমার','Repeating':'নিয়মিত কাজ','Language':'ভাষা','App Lock':'অ্যাপ লক','This Week':'এই সপ্তাহ','News':'খবর',
 'See more':'আরো দেখুন','See less':'কম দেখুন','Quick actions':'দ্রুত কাজ','Today at a glance':'আজ এক নজরে','Daily life':'দৈনন্দিন','Productivity':'কাজের সহায়ক','App':'অ্যাপ','Tap to see this month':'খরচ দেখুন','All tasks':'সব কাজ','By day':'দিন অনুযায়ী','By category':'খাত অনুযায়ী','All expenses this month':'এই মাসের সব খরচ',
 'Fajr':'ফজর','Sunrise':'সূর্যোদয়','Dhuhr':'যোহর','Asr':'আসর','Maghrib':'মাগরিব','Isha':'এশা','Good morning':'শুভ সকাল','Good afternoon':'শুভ অপরাহ্ন','Good evening':'শুভ সন্ধ্যা','Good night':'শুভ রাত্রি','Open my day':'আমার দিন খুলুন','Next prayer':'পরবর্তী নামাজ','Add expense':'খরচ যোগ','Add task':'কাজ যোগ','Add photo':'ছবি যোগ','New habit':'নতুন অভ্যাস',
@@ -1068,7 +1069,8 @@ Object.assign(ICONS,{
  lang:'<path d="M4 5h9M8.5 3v2M5.5 5c.5 3.5 3 6.5 6.5 8M11.5 5c-.5 4-3.5 7.5-7.5 9M13 21l4-9 4 9M14.4 18h5.2"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
  week:'<path d="M4 20v-5M9 20V9M14 20v-7M19 20V5"/>',
- news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>'});
+ news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>'});
 /* ---- colourful illustrated icons (48×48) ---- */
 const CI=(()=>{
  const P='#E2136E',PL='#FFD6E8',Y='#FFC531',YD='#F59E0B',G='#1FB872',GL='#CFF5E3',GD='#0E8A52',B='#2F80ED',BL='#D7E7FF',O='#FF7A3D',OL='#FFE0D1',V='#8B5CF6',VL='#E8DEFF',T='#12B5A6',TL='#CCF4EF',D='#3A3D4D',W='#fff',R='#EF4444';
@@ -1103,6 +1105,7 @@ const CI=(()=>{
  lock:`<path d="M15 21v-5a9 9 0 0 1 18 0v5" fill="none" stroke="#8A8FA3" stroke-width="4"/><rect x="9" y="20" width="30" height="22" rx="6" fill="${Y}"/><rect x="9" y="20" width="30" height="5" rx="2.5" fill="${YD}" opacity=".5"/><circle cx="24" cy="30" r="3.2" fill="${D}"/><path d="M24 31.5v4.5" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`,
  backup:`<path d="M14 37a8 8 0 0 1-1.2-15.9A11 11 0 0 1 34 18.5a8.5 8.5 0 0 1 1 18.5z" fill="${T}"/><path d="M24 33V22M19.5 26.5L24 22l4.5 4.5" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
  profile:`<circle cx="24" cy="24" r="17" fill="${VL}"/><circle cx="24" cy="19" r="6.5" fill="${V}"/><path d="M12.5 36a12 12 0 0 1 23 0 17 17 0 0 1-23 0z" fill="${V}"/>`,
+ aibarta:`<path d="M7 13a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-8 7v-7h-1a6 6 0 0 1-6-6z" fill="${V}"/><path d="M22 11.5l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z" fill="${W}"/><path d="M32 20.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z" fill="${Y}"/><circle cx="38" cy="10" r="4" fill="${P}"/>`,
  soon:`<circle cx="24" cy="24" r="15" fill="none" stroke="#B5B8C6" stroke-width="2.4" stroke-dasharray="4 4"/><path d="M24 17v14M17 24h14" stroke="#9095A8" stroke-width="3" stroke-linecap="round"/>`
  }})();
 const cic=id=>CI[id]?`<svg viewBox="0 0 48 48" aria-hidden="true">${CI[id]}</svg>`:'';
@@ -1111,6 +1114,7 @@ const FEATS=[
  {id:'today',l:'My Day',i:'sun',go:'today',c:'#e0457b',g:'Daily life'},
  {id:'prayer',l:'Prayer Times',i:'mosque',go:'f-prayer',c:'#0f8f6b',g:'Daily life'},
  {id:'news',l:'News',i:'news',go:'f-news',c:'#c62828',g:'Daily life'},
+ {id:'aibarta',l:'AI Barta',i:'spark',act:'aibarta',c:'#6a3de8',g:'Daily life'},
  {id:'habits',l:'Habits',i:'star',go:'habits',c:'#7a5af5',g:'Daily life'},
  {id:'water',l:'Water',i:'glass',go:'f-water',c:'#1e88e5',g:'Daily life'},
  {id:'mood',l:'Mood & Journal',i:'smile',go:'f-mood',c:'#f2a100',g:'Daily life'},
@@ -1139,7 +1143,7 @@ const FEATS=[
  {id:'backup',l:'Backup',i:'cloud',act:'backup',c:'#0f8fa8',g:'App'},
  {id:'profile',l:'Profile',i:'user',act:'settings',c:'#7a5af5',g:'App'},
  {id:'soon',l:'More soon',i:'plus',act:'soon',c:'',g:'App',ghost:1}];
-const TOP=['today','prayer','news','money','tasks','habits','bills','ledger'];
+const TOP=['today','aibarta','prayer','news','money','tasks','habits','bills'];
 const GROUPS=['Daily life','Money','Productivity','App'];
 const fTitle=v=>{const f=FEATS.find(x=>x.go===v);return f?L(f.l):''};
 const ym=k=>k.slice(0,7);
