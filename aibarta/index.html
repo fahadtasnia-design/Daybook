@@ -154,8 +154,10 @@ $('b-en').addEventListener('click',()=>setLang('en'));
 $('b-bn').addEventListener('click',()=>setLang('bn'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
 chrome();$('state').textContent=T[lang].load;
-fetch('news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
- .then(j=>{data=j;render()})
+// newest edition straight from the repo first, then the copy that came with this page
+const SRC=['https://raw.githubusercontent.com/fahadtasnia-design/Daybook/main/aibarta/news.json?t='+Date.now(),'news.json'];
+const get=i=>i>=SRC.length?Promise.reject(new Error('none')):fetch(SRC[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{if(!j||!j.sections)throw new Error('bad');return j}).catch(()=>get(i+1));
+get(0).then(j=>{data=j;render()})
  .catch(()=>{$('main').innerHTML=`<div class="state">${esc(T[lang].err)}</div>`});
 }
 </script>
