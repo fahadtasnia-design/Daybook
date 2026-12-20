@@ -1,0 +1,235 @@
+{
+  "edition": "2026-12-20",
+  "updated": "2026-12-20T05:55:00+06:00",
+  "sections": {
+    "top": [
+      {
+        "h": {"en": "Deaths reported as Awami League lockdown sparks highway clash in Gopalganj", "bn": "গোপালগঞ্জে আওয়ামী লীগের 'লকডাউন' ঘিরে মহাসড়কে সংঘর্ষ, নিহতের খবর"},
+        "s": {"en": "Activists of the banned party blocked the Dhaka-Barisal highway at Baroitola in Muksudpur on Saturday morning, and clashes followed when police tried to clear the road. Hospital officials confirmed deaths, and at least 34 people arrived with bullet wounds, 32 of whom were referred to Gopalganj, Faridpur and Dhaka; police said they could not yet confirm what happened.", "bn": "শনিবার সকালে মুকসুদপুরের বরইতলায় ঢাকা-বরিশাল মহাসড়ক অবরোধ করেন কার্যক্রম নিষিদ্ধ দলটির কর্মীরা; পুলিশ সড়ক খালি করতে গেলে সংঘর্ষ বাধে। হাসপাতাল সূত্র মৃত্যুর খবর নিশ্চিত করেছে, গুলিবিদ্ধ অবস্থায় অন্তত ৩৪ জন হাসপাতালে আসেন, তাঁদের ৩২ জনকে গোপালগঞ্জ, ফরিদপুর ও ঢাকায় পাঠানো হয়। পুলিশ বলেছে, কী ঘটেছে তা তারা এখনো নিশ্চিত হতে পারেনি।"},
+        "src": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/nation/428004/two-killed-32-injured-in-clashes-over-awami",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "At least 20 hurt in Madaripur as police, BGB clash with lockdown protesters", "bn": "মাদারীপুরে লকডাউন কর্মসূচিতে পুলিশ-বিজিবির সঙ্গে সংঘর্ষ, আহত অন্তত ২০"},
+        "s": {"en": "Awami League supporters burned tyres and blocked the Dhaka-Barisal highway at Tekerhat in Rajoir; security forces answered thrown bricks with gunfire and tear gas. Five of the injured had gunshot wounds and one BGB member was hurt, while a local Jubo League leader claimed about 100 on his side were injured.", "bn": "রাজৈরের টেকেরহাটে টায়ার জ্বালিয়ে ঢাকা-বরিশাল মহাসড়ক অবরোধ করেন আওয়ামী লীগের সমর্থকেরা; ইটপাটকেল ছোড়া হলে নিরাপত্তা বাহিনী গুলি ও কাঁদানে গ্যাস ছোড়ে। আহতদের মধ্যে পাঁচজন গুলিবিদ্ধ, একজন বিজিবি সদস্যও আহত হয়েছেন; স্থানীয় যুবলীগের এক নেতার দাবি, তাঁদের পক্ষের প্রায় ১০০ জন আহত।"},
+        "src": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/nation/427997/clashes-in-madaripur-leave-20-injured-highway",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Police detain 161 in Comilla after bid to block Dhaka-Chittagong highway", "bn": "ঢাকা-চট্টগ্রাম মহাসড়ক অবরোধের চেষ্টার পর কুমিল্লায় ১৬১ জন আটক"},
+        "s": {"en": "The district-wide drive followed a Friday evening attempt by members of a banned organisation to block the highway in Chauddagram. Police say 37 detainees belong to that organisation; 101 face legal action and 60 were released to their families on written undertakings.", "bn": "শুক্রবার সন্ধ্যায় চৌদ্দগ্রামে একটি নিষিদ্ধ সংগঠনের সদস্যরা মহাসড়ক অবরোধের চেষ্টা করার পর জেলাজুড়ে এ অভিযান চালানো হয়। পুলিশ জানায়, আটক ব্যক্তিদের ৩৭ জন ওই সংগঠনের সদস্য; ১০১ জনের বিরুদ্ধে আইনি ব্যবস্থা নেওয়া হয়েছে, আর মুচলেকা নিয়ে ৬০ জনকে পরিবারের জিম্মায় ছেড়ে দেওয়া হয়েছে।"},
+        "src": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/nation/427985/police-detain-161-in-comilla-after-attempted",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Hasina's lawyers take death-sentence challenge to UN experts", "bn": "মৃত্যুদণ্ডের রায় চ্যালেঞ্জ করে জাতিসংঘ বিশেষজ্ঞদের দ্বারস্থ হাসিনার আইনজীবীরা"},
+        "s": {"en": "London's Matrix Chambers asked UN special rapporteurs to intervene, arguing the in-absentia trial denied the deposed PM lawyers of her choice and breached fair-trial and right-to-life protections. Law Minister Md Asaduzzaman said the UN cannot change the verdict and that presidential clemency is her only recourse.", "bn": "লন্ডনের ম্যাট্রিক্স চেম্বার্স জাতিসংঘের বিশেষ র‍্যাপোর্টিয়ারদের কাছে আবেদন করে বলেছে, অনুপস্থিতিতে হওয়া বিচারে ক্ষমতাচ্যুত প্রধানমন্ত্রী পছন্দের আইনজীবী পাননি এবং ন্যায়বিচার ও জীবনের অধিকার লঙ্ঘিত হয়েছে। আইনমন্ত্রী মো. আসাদুজ্জামান বলেছেন, জাতিসংঘ রায় বদলাতে পারে না; তাঁর একমাত্র পথ রাষ্ট্রপতির ক্ষমা।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/hasinas-lawyers-approach-un-over-death-sentence-4364391",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Tourists barred from Ruma, Rowangchhari and Thanchi amid KNF tension", "bn": "কেএনএফ উত্তেজনায় রুমা, রোয়াংছড়ি ও থানচিতে পর্যটক ভ্রমণ নিষিদ্ধ"},
+        "s": {"en": "The Bandarban administration suspended tourist travel to the three upazilas until further notice, citing law and order and visitor safety after a request from the Bandarban army region. Officials had already advised against visiting several spots on December 10 as the KNF hostage standoff continues.", "bn": "বান্দরবান সেনা রিজিয়নের অনুরোধের পর আইনশৃঙ্খলা ও পর্যটকদের নিরাপত্তার কথা বলে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত তিন উপজেলায় পর্যটক ভ্রমণ বন্ধ করেছে জেলা প্রশাসন। কেএনএফের জিম্মি সংকট চলার মধ্যে ১০ ডিসেম্বরই কয়েকটি স্থানে না যাওয়ার পরামর্শ দেওয়া হয়েছিল।"},
+        "src": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/nation/427992/tourist-travel-banned-in-three-bandarban-upazilas",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Court lets Air Force examine metal objects that fell on Faridpur villages", "bn": "ফরিদপুরে আকাশ থেকে পড়া ধাতব বস্তু পরীক্ষা করবে বিমানবাহিনী, আদালতের অনুমতি"},
+        "s": {"en": "The objects fell at five spots in Sadarpur upazila on December 12, killing 12-year-old Yamin and injuring a 60-year-old woman; locals say they came from a helicopter. Police will hand them to the BAF and decide on further action based on its findings.", "bn": "১২ ডিসেম্বর সদরপুর উপজেলার পাঁচটি স্থানে বস্তুগুলো পড়ে ১২ বছরের ইয়ামিন নিহত ও ৬০ বছরের এক নারী আহত হন; স্থানীয়দের দাবি, এগুলো একটি হেলিকপ্টার থেকে পড়েছে। পুলিশ বস্তুগুলো বিমানবাহিনীর কাছে দেবে এবং বিশেষজ্ঞ মতামতের ভিত্তিতে পরবর্তী ব্যবস্থা নেবে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/court-clears-way-baf-test-objects-fallen-sky-4364326",
+        "date": "2026-12-19"
+      }
+    ],
+    "business": [
+      {
+        "h": {"en": "Inflation falls to 52-month low of 7.97%, but health costs bite", "bn": "মূল্যস্ফীতি ৫২ মাসে সর্বনিম্ন ৭.৯৭ শতাংশে, তবে চাপ বাড়াচ্ছে চিকিৎসা ব্যয়"},
+        "s": {"en": "Overall inflation eased to 7.97% in November as non-food prices cooled, though food inflation edged up. Health inflation hit a 17-month high of 4.38% in October, and households still pay 68.5% of healthcare spending out of pocket.", "bn": "খাদ্যবহির্ভূত পণ্যের দাম কমায় নভেম্বরে সার্বিক মূল্যস্ফীতি নেমেছে ৭.৯৭ শতাংশে, যদিও খাদ্য মূল্যস্ফীতি সামান্য বেড়েছে। অক্টোবরে স্বাস্থ্য খাতের মূল্যস্ফীতি ৪.৩৮ শতাংশে উঠে ১৭ মাসের সর্বোচ্চে পৌঁছায়; চিকিৎসা ব্যয়ের ৬৮.৫ শতাংশ এখনো মানুষকে নিজের পকেট থেকে দিতে হয়।"},
+        "src": "The Business Standard",
+        "url": "https://www.tbsnews.net/economy/inflation-eases-rising-health-costs-deepen-household-burden-1636976",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Bangladesh keeps top spot in EU denim market despite dip", "bn": "রপ্তানি কমলেও ইইউর ডেনিম বাজারে শীর্ষস্থান ধরে রাখল বাংলাদেশ"},
+        "s": {"en": "Eurostat data show EU denim imports from Bangladesh fell 2.02% to €1.16 billion in January-October, still a 29.78% share ahead of Pakistan and Turkey. October shipments jumped 24.71%, while overall apparel exports to the EU fell 9.25% to €15.13 billion.", "bn": "ইউরোস্ট্যাটের তথ্য অনুযায়ী, জানুয়ারি-অক্টোবরে বাংলাদেশ থেকে ইইউর ডেনিম আমদানি ২.০২ শতাংশ কমে ১১৬ কোটি ইউরো হয়েছে; তবু ২৯.৭৮ শতাংশ হিস্যা নিয়ে পাকিস্তান ও তুরস্কের চেয়ে এগিয়ে বাংলাদেশ। অক্টোবরে রপ্তানি বেড়েছে ২৪.৭১ শতাংশ, যদিও ইইউতে সামগ্রিক পোশাক রপ্তানি ৯.২৫ শতাংশ কমে ১ হাজার ৫১৩ কোটি ইউরো হয়েছে।"},
+        "src": "The Business Standard",
+        "url": "https://www.tbsnews.net/economy/rmg/bangladesh-retains-top-spot-eu-denim-market-despite-export-decline-1637766",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "ADB signs $795m in loans for education, farming, water and rail", "bn": "শিক্ষা, কৃষি, পানি ও রেলে ৭৯ কোটি ৫০ লাখ ডলারের ঋণচুক্তি করল এডিবি"},
+        "s": {"en": "The four agreements, signed at the Economic Relations Division, include $300 million for a NextGen education programme, a $100 million farm loan reaching over 190,000 farmers and $150 million for water and sanitation in Cumilla and seven towns. They take ADB's 2026 sovereign lending to Bangladesh to $2.69 billion.", "bn": "অর্থনৈতিক সম্পর্ক বিভাগে সই হওয়া চার চুক্তির মধ্যে রয়েছে 'নেক্সটজেন' শিক্ষা কর্মসূচিতে ৩০ কোটি ডলার, ১ লাখ ৯০ হাজারের বেশি কৃষকের জন্য ১০ কোটি ডলারের কৃষিঋণ এবং কুমিল্লাসহ আটটি শহরে পানি ও স্যানিটেশনে ১৫ কোটি ডলার। এতে ২০২৬ সালে বাংলাদেশকে এডিবির সরকারি ঋণ দাঁড়াল ২৬৯ কোটি ডলারে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/adb-bangladesh-sign-795m-loans-agri-education-4363546",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "Gold price cut by Tk 3,150 per bhori", "bn": "ভরিতে ৩,১৫০ টাকা কমল সোনার দাম"},
+        "s": {"en": "Bajus set 22-carat gold at Tk 2,03,653 per bhori, down from Tk 2,06,803, effective immediately nationwide. Silver prices were left unchanged.", "bn": "বাজুসের নতুন দরে ২২ ক্যারেট সোনার ভরি ২ লাখ ৬ হাজার ৮০৩ টাকা থেকে কমে ২ লাখ ৩ হাজার ৬৫৩ টাকা হয়েছে, যা সঙ্গে সঙ্গে সারা দেশে কার্যকর। রুপার দাম অপরিবর্তিত রয়েছে।"},
+        "src": "Dhaka Tribune (UNB)",
+        "url": "https://www.dhakatribune.com/business/428000/gold-becomes-cheaper-by-tk3-150-per-bhori",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "TIB urges standalone law and public register of company owners", "bn": "কোম্পানির প্রকৃত মালিকদের প্রকাশ্য নিবন্ধন ও আলাদা আইন চায় টিআইবি"},
+        "s": {"en": "Transparency International Bangladesh called the draft Companies Act 2026's beneficial-owner clauses a positive but partial step. It wants a central digital register at the RJSC, full ownership-chain disclosure and penalties for false filings.", "bn": "খসড়া কোম্পানি আইন ২০২৬-এ প্রকৃত সুবিধাভোগী মালিকসংক্রান্ত বিধানকে ইতিবাচক কিন্তু আংশিক পদক্ষেপ বলেছে ট্রান্সপারেন্সি ইন্টারন্যাশনাল বাংলাদেশ। সংস্থাটি আরজেএসসিতে কেন্দ্রীয় ডিজিটাল নিবন্ধন, মালিকানার পুরো শৃঙ্খল প্রকাশ এবং ভুল তথ্য দিলে শাস্তির বিধান চায়।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/tib-wants-stronger-law-expose-real-company-owners-4363521",
+        "date": "2026-12-18"
+      }
+    ],
+    "telco": [
+      {
+        "h": {"en": "BTRC moves to impose seven-day wait before a second SIM", "bn": "দ্বিতীয় সিম নিতে সাত দিনের অপেক্ষার নিয়ম আনছে বিটিআরসি"},
+        "s": {"en": "Customers would have to wait at least seven days after registering one SIM before registering another on the same NID, with any operator, replacing the current three-hour gap. The rule needs final approval from the telecom division, which is also weighing a cut in the per-NID SIM cap from 10 to five.", "bn": "একটি সিম নিবন্ধনের পর একই এনআইডিতে যেকোনো অপারেটরের আরেকটি সিম নিতে অন্তত সাত দিন অপেক্ষা করতে হবে; বর্তমানে এ ব্যবধান তিন ঘণ্টা। নিয়মটি কার্যকরে টেলিযোগাযোগ বিভাগের চূড়ান্ত অনুমোদন লাগবে; এনআইডিপ্রতি সিমের সীমা ১০ থেকে কমিয়ে ৫ করার বিষয়টিও বিবেচনায় আছে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/no-second-sim-without-seven-day-wait-4363561",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "Meta cleared to set up network hubs in Bangladesh", "bn": "বাংলাদেশে নেটওয়ার্ক হাব বসানোর অনুমতি পেল মেটা"},
+        "s": {"en": "With ministry consent secured, BTRC can tell Meta it may install its own Points of Presence without a licence. Meta platforms carry over 20% of the country's international internet traffic, and the company already runs 2,000-plus cache servers here; it has not disclosed an investment figure.", "bn": "মন্ত্রণালয়ের সম্মতি পাওয়ায় বিটিআরসি এখন মেটাকে জানাতে পারবে যে লাইসেন্স ছাড়াই নিজস্ব পয়েন্ট অব প্রেজেন্স (পিওপি) বসানো যাবে। দেশের আন্তর্জাতিক ইন্টারনেট ট্রাফিকের ২০ শতাংশের বেশি মেটার প্ল্যাটফর্মে যায়, আর দেশে তাদের ২ হাজারের বেশি ক্যাশ সার্ভার আছে; বিনিয়োগের অঙ্ক জানায়নি প্রতিষ্ঠানটি।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/meta-cleared-set-network-hubs-bangladesh-4362716",
+        "date": "2026-12-17"
+      },
+      {
+        "h": {"en": "4.59 crore SIMs face disconnection under planned five-per-NID cap", "bn": "এনআইডিপ্রতি পাঁচ সিমের সীমায় বন্ধ হতে পারে ৪ কোটি ৫৯ লাখ সিম"},
+        "s": {"en": "The SIMs are registered against 1.71 crore NIDs and could be de-registered if the limit drops from 10 to five, out of about 19.19 crore active connections in October. A September 22 home ministry meeting set a six-month implementation window.", "bn": "১ কোটি ৭১ লাখ এনআইডির বিপরীতে নিবন্ধিত এসব সিম সীমা ১০ থেকে ৫-এ নামলে বাতিল হতে পারে; অক্টোবরে দেশে সক্রিয় সংযোগ ছিল প্রায় ১৯ কোটি ১৯ লাখ। ২২ সেপ্টেম্বর স্বরাষ্ট্র মন্ত্রণালয়ের বৈঠকে বাস্তবায়নে ছয় মাস সময় ঠিক করা হয়।"},
+        "src": "The Business Standard",
+        "url": "https://www.tbsnews.net/bangladesh/telecom/459cr-sims-face-disconnection-btrc-plans-new-curbs-1632441",
+        "date": "2026-12-14"
+      },
+      {
+        "h": {"en": "Banglalink upgrades capacity at over 2,000 sites", "bn": "২ হাজারের বেশি সাইটে সক্ষমতা বাড়াল বাংলালিংক"},
+        "s": {"en": "The operator says the six-month upgrade included energy-efficient equipment in Dhaka and parts of Khulna. It also highlighted its Voice over Wi-Fi service through partner ISPs and Starlink-based satellite coverage.", "bn": "ছয় মাসের এ উন্নয়নে ঢাকা ও খুলনার কিছু এলাকায় জ্বালানিসাশ্রয়ী যন্ত্রপাতি বসানো হয়েছে বলে জানিয়েছে অপারেটরটি। অংশীদার আইএসপির মাধ্যমে ভয়েস ওভার ওয়াই-ফাই এবং স্টারলিংকভিত্তিক স্যাটেলাইট সংযোগের কথাও তুলে ধরেছে তারা।"},
+        "src": "The Business Standard (press release)",
+        "url": "https://www.tbsnews.net/economy/corporates/banglalink-upgrades-network-capacity-over-2000-sites-across-bangladesh-1632951",
+        "date": "2026-12-14"
+      }
+    ],
+    "tech": [
+      {
+        "h": {"en": "Bangladesh wins 12 APICTA awards; AI heart app takes two titles", "bn": "এপিকটায় বাংলাদেশের ১২ পুরস্কার, দুই বিভাগে চ্যাম্পিয়ন এআই হৃদ্‌রোগ অ্যাপ"},
+        "s": {"en": "Teton Private Ltd's AI-powered myECGai was champion in the AI Technology and Consumer categories in Jakarta, and half of the 12 awards went to student projects. BIIN chairman Syed Almas Kabir was elected APICTA secretary general with 14 of 15 votes.", "bn": "জাকার্তায় টেটন প্রাইভেট লিমিটেডের এআই-চালিত 'মাইইসিজিএআই' এআই টেকনোলজি ও কনজিউমার বিভাগে চ্যাম্পিয়ন হয়েছে; ১২ পুরস্কারের অর্ধেকই পেয়েছে শিক্ষার্থীদের প্রকল্প। ১৫ ভোটের ১৪টি পেয়ে এপিকটার মহাসচিব নির্বাচিত হয়েছেন বিআইআইএনের চেয়ারম্যান সৈয়দ আলমাস কবীর।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/bangladesh-wins-12-awards-asia-pacific-ict-competition-4364836",
+        "date": "2026-12-20"
+      },
+      {
+        "h": {"en": "Govt cyber team warns of 'Caspian Raven' espionage campaign", "bn": "'ক্যাস্পিয়ান রেভেন' সাইবার গুপ্তচরবৃত্তি নিয়ে সতর্ক করল সরকারি সাইবার দল"},
+        "s": {"en": "BGD e-GOV CIRT rated the threat high after attackers tried to identify valid Microsoft 365 accounts at Bangladeshi organisations, though no breach has been confirmed. The campaign, likely state-aligned, has also targeted Central Asia, the Caucasus, Pakistan and Bhutan.", "bn": "বাংলাদেশি প্রতিষ্ঠানগুলোর বৈধ মাইক্রোসফট ৩৬৫ অ্যাকাউন্ট শনাক্তের চেষ্টা দেখে হুমকিটিকে 'উচ্চ' মাত্রার বলেছে বিজিডি ই-গভ সার্ট, যদিও কোনো অনুপ্রবেশ নিশ্চিত হয়নি। সম্ভবত রাষ্ট্রসংশ্লিষ্ট এ অভিযান মধ্য এশিয়া, ককেশাস, পাকিস্তান ও ভুটানকেও লক্ষ্য করেছে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/economy/news/govt-cyber-team-warns-espionage-threat-4363541",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "CIRT urges patching as 281 Oracle flaws put local firms at risk", "bn": "ওরাকলের ২৮১ ত্রুটিতে ঝুঁকিতে দেশের প্রতিষ্ঠান, দ্রুত প্যাচের তাগিদ সার্টের"},
+        "s": {"en": "Oracle's December update carries 305 patches for 281 vulnerabilities, 36 of them critical and many exploitable remotely without credentials. The top-rated flaw, in Oracle Communications, scores a maximum 10.0.", "bn": "ওরাকলের ডিসেম্বরের হালনাগাদে ২৮১টি দুর্বলতার জন্য ৩০৫টি প্যাচ রয়েছে; এর ৩৬টি 'ক্রিটিক্যাল' এবং অনেকগুলো পরিচয় যাচাই ছাড়াই দূর থেকে কাজে লাগানো যায়। সবচেয়ে গুরুতর ত্রুটিটি ওরাকল কমিউনিকেশনসে, যার স্কোর সর্বোচ্চ ১০।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/technology/news/281-oracle-flaws-put-bangladeshi-organisations-risk-cirt-warns-4363271",
+        "date": "2026-12-17"
+      },
+      {
+        "h": {"en": "ChatGPT can now see through your camera in real time", "bn": "ক্যামেরায় সরাসরি দেখে উত্তর দেবে চ্যাটজিপিটি"},
+        "s": {"en": "OpenAI's new GPT-Live-1.2 voice model lets users share live video or their phone screen and ask about what it sees, with a lighter Quip version for free users. It adds 15 voices and is being tested with Be My Eyes for blind and low-vision users.", "bn": "ওপেনএআইয়ের নতুন ভয়েস মডেল জিপিটি-লাইভ-১.২ দিয়ে ব্যবহারকারীরা সরাসরি ভিডিও বা ফোনের স্ক্রিন দেখিয়ে প্রশ্ন করতে পারবেন; বিনা মূল্যের ব্যবহারকারীদের জন্য আছে হালকা সংস্করণ 'কুইপ'। যুক্ত হয়েছে ১৫টি নতুন কণ্ঠ, আর দৃষ্টিপ্রতিবন্ধীদের সহায়ক অ্যাপ 'বি মাই আইজ'-এর সঙ্গে এর পরীক্ষা চলছে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/technology/news/chatgpt-can-now-see-and-respond-users-through-live-video-4364671",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Second Google engineer quits over AI safety concerns", "bn": "এআই নিরাপত্তা নিয়ে উদ্বেগে গুগল ছাড়লেন আরেক প্রকৌশলী"},
+        "s": {"en": "Neel Nanda, who says he led Google's interpretability team for three years, resigned saying safety research is not keeping pace with AI. Jeff Klingner left earlier this month after 14 years, accusing Google of breaking a pledge on autonomous weapons; Google had not commented.", "bn": "তিন বছর গুগলের ইন্টারপ্রেটেবিলিটি দলের নেতৃত্ব দেওয়ার কথা জানানো নীল নন্দা পদত্যাগ করে বলেছেন, এআইয়ের গতির সঙ্গে নিরাপত্তা গবেষণা তাল মেলাতে পারছে না। এর আগে এ মাসেই ১৪ বছর পর প্রতিষ্ঠান ছাড়েন জেফ ক্লিংনার, যিনি স্বয়ংক্রিয় অস্ত্র নিয়ে প্রতিশ্রুতি ভাঙার অভিযোগ তোলেন; গুগল মন্তব্য করেনি।"},
+        "src": "The Business Standard (UNB/AP)",
+        "url": "https://www.tbsnews.net/tech/second-google-engineer-resigns-over-concerns-about-ai-safety-1636961",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Global smartphone output falls 19.9% as memory prices surge", "bn": "মেমোরির দাম বাড়ায় বিশ্বে স্মার্টফোন উৎপাদন কমেছে ১৯.৯ শতাংশ"},
+        "s": {"en": "TrendForce says third-quarter production dropped to 263 million units year on year. Apple overtook Samsung as the top producer with 59 million units, while Oppo and Vivo saw steep declines.", "bn": "ট্রেন্ডফোর্স জানিয়েছে, তৃতীয় প্রান্তিকে উৎপাদন আগের বছরের তুলনায় কমে ২৬ কোটি ৩০ লাখ ইউনিটে নেমেছে। ৫ কোটি ৯০ লাখ ইউনিট নিয়ে স্যামসাংকে ছাড়িয়ে শীর্ষে উঠেছে অ্যাপল, আর অপো ও ভিভোর উৎপাদন কমেছে উল্লেখযোগ্য হারে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/technology/news/smartphone-production-drops-199-memory-prices-surge-4363421",
+        "date": "2026-12-17"
+      }
+    ],
+    "world": [
+      {
+        "h": {"en": "US Congress overrides Trump's veto on Epstein files", "bn": "এপস্টেইন ফাইল নিয়ে ট্রাম্পের ভেটো বাতিল করল মার্কিন কংগ্রেস"},
+        "s": {"en": "The House voted 415-5 and the Senate 98-1 to pass the Epstein Files Transparency Act II over Trump's veto, forcing the release of more files. AFP says it is the first override of his second term.", "bn": "প্রতিনিধি পরিষদে ৪১৫-৫ এবং সিনেটে ৯৮-১ ভোটে ট্রাম্পের ভেটো উপেক্ষা করে 'এপস্টেইন ফাইলস ট্রান্সপারেন্সি অ্যাক্ট-২' পাস হয়েছে; এতে আরও নথি প্রকাশ বাধ্যতামূলক হলো। এএফপির তথ্যমতে, ট্রাম্পের দ্বিতীয় মেয়াদে এই প্রথম কংগ্রেস তাঁর ভেটো বাতিল করল।"},
+        "src": "The Daily Star (AFP)",
+        "url": "https://www.thedailystar.net/news/world/united-states/news/us-congress-overrides-trumps-epstein-veto-4364366",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Dhaka, Delhi discuss PM Tarique's possible visit and Ganges treaty", "bn": "প্রধানমন্ত্রী তারেকের সম্ভাব্য দিল্লি সফর ও গঙ্গা চুক্তি নিয়ে ঢাকা-দিল্লি আলোচনা"},
+        "s": {"en": "State Minister Humaiun Kobir said no date is fixed for a New Delhi visit and talks continue after the Ganges water-sharing treaty expired on December 12. He said Bangladesh wants Awami League leaders in India returned under the extradition treaty.", "bn": "পররাষ্ট্র প্রতিমন্ত্রী হুমায়ূন কবির জানিয়েছেন, দিল্লি সফরের তারিখ এখনো ঠিক হয়নি; ১২ ডিসেম্বর গঙ্গা পানিবণ্টন চুক্তির মেয়াদ শেষ হলেও আলোচনা চলছে। ভারতে অবস্থানরত আওয়ামী লীগ নেতাদের প্রত্যর্পণ চুক্তির আওতায় ফেরত চায় বাংলাদেশ, বলেন তিনি।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/dhaka-delhi-discussing-pms-possible-visit-ganges-treaty-4363796",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "Trump says he will meet Kim Jong Un 'sometime next year'", "bn": "আগামী বছর কোনো এক সময় কিম জং উনের সঙ্গে দেখা করবেন: ট্রাম্প"},
+        "s": {"en": "Speaking at Mar-a-Lago beside South Korean President Lee Jae Myung, Trump said no venue is set. He also warned US troops could leave South Korea unless Seoul narrows the trade deficit and pays more for defence.", "bn": "মার-আ-লাগোতে দক্ষিণ কোরিয়ার প্রেসিডেন্ট লি জে মিয়ংয়ের পাশে দাঁড়িয়ে ট্রাম্প বলেন, বৈঠকের স্থান ঠিক হয়নি। সিউল বাণিজ্য ঘাটতি না কমালে এবং প্রতিরক্ষায় বেশি ব্যয় না করলে দক্ষিণ কোরিয়া থেকে মার্কিন সেনা সরিয়ে নেওয়ার হুঁশিয়ারিও দেন তিনি।"},
+        "src": "Dhaka Tribune (AFP)",
+        "url": "https://www.dhakatribune.com/world/north-america/428005/trump-says-to-meet-north-korea%E2%80%99s-kim-%E2%80%98sometime",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "US clears way to deport over 4,400 Somali refugees", "bn": "৪,৪০০-র বেশি সোমালি শরণার্থী বিতাড়নের পথ খুলল যুক্তরাষ্ট্র"},
+        "s": {"en": "Secretary of State Marco Rubio's determination lets Homeland Security start removing Somali refugees without permanent residency, citing foreign-policy consequences. Refugee group Global Refuge condemned the move, saying they were thoroughly vetted.", "bn": "পররাষ্ট্রমন্ত্রী মার্কো রুবিওর সিদ্ধান্তে স্থায়ী বসবাসের অনুমতি না পাওয়া সোমালি শরণার্থীদের বিতাড়ন শুরু করতে পারবে হোমল্যান্ড সিকিউরিটি; কারণ হিসেবে পররাষ্ট্রনীতিগত ঝুঁকির কথা বলা হয়েছে। শরণার্থী সহায়তা সংস্থা গ্লোবাল রিফিউজ এর নিন্দা জানিয়ে বলেছে, তাঁরা কঠোর যাচাই পেরিয়েই এসেছিলেন।"},
+        "src": "Dhaka Tribune (DW)",
+        "url": "https://www.dhakatribune.com/world/north-america/428003/trump-administration-moves-to-deport-4-400-somali",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Ousted Philippine VP Sara Duterte says she accepts Senate verdict", "bn": "সিনেটের রায় মেনে নিলেন অপসারিত ফিলিপাইনের ভাইস প্রেসিডেন্ট সারা দুতার্তে"},
+        "s": {"en": "Removed and barred from office over unexplained wealth, Duterte told supporters in Davao she would not ask them to protest and would spend Christmas as a private citizen. She left legal options to her lawyers.", "bn": "অব্যাখ্যাত সম্পদের অভিযোগে অপসারিত ও সরকারি পদে নিষিদ্ধ দুতার্তে দাভাওয়ে সমর্থকদের বলেন, তিনি কাউকে বিক্ষোভ করতে বলবেন না এবং সাধারণ নাগরিক হিসেবে বড়দিন কাটাবেন। আইনি পদক্ষেপের বিষয়টি আইনজীবীদের ওপর ছেড়ে দিয়েছেন তিনি।"},
+        "src": "The Daily Star (AFP)",
+        "url": "https://www.thedailystar.net/news/world/news/deposed-philippine-vp-says-she-accepts-senate-verdict-4364396",
+        "date": "2026-12-19"
+      }
+    ],
+    "sports": [
+      {
+        "h": {"en": "Mohammedan twice come back to draw 2-2 in Dhaka Derby", "bn": "দুবার পিছিয়ে পড়েও ঢাকা ডার্বিতে ২-২ ড্র মোহামেডানের"},
+        "s": {"en": "Anthony Okachi (16') and Michael Babatunde (around the hour) put Abahani ahead, but Emmanuel Sunday (47') and Shakil Ahad Topu (87') replied as the derby returned to the National Stadium after five years. Mohammedan are third on 17 points, five behind leaders Bashundhara Kings; Abahani are seventh on 11.", "bn": "পাঁচ বছর পর জাতীয় স্টেডিয়ামে ফেরা ডার্বিতে অ্যান্থনি ওকাচি (১৬ মিনিট) ও মাইকেল বাবাতুন্দের (ঘণ্টাখানেকের মাথায়) গোলে দুবার এগিয়ে যায় আবাহনী; জবাব দেন এমানুয়েল সানডে (৪৭ মিনিট) ও শাকিল আহাদ তপু (৮৭ মিনিট)। ১৭ পয়েন্ট নিয়ে মোহামেডান তৃতীয়, শীর্ষে থাকা বসুন্ধরা কিংসের চেয়ে ৫ পয়েন্ট পিছিয়ে; ১১ পয়েন্টে আবাহনী সপ্তম।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/sports/football/news/dhaka-derby-returns-home-football-entertaining-draw-4364651",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "BCB to follow government directives on Shakib's NOC requests", "bn": "সাকিবের এনওসি আবেদনে সরকারের নির্দেশনা মেনে চলবে বিসিবি"},
+        "s": {"en": "The government has asked the board for details of Shakib Al Hasan's past NOCs and may issue guidelines, a BCB official said, though no direct instruction has arrived. Shakib, who played in Kenya's Super 90 League, has been abroad since August 2024.", "bn": "সাকিব আল হাসানের আগের অনাপত্তিপত্রের (এনওসি) তথ্য চেয়েছে সরকার এবং নির্দেশিকা দিতে পারে বলে জানিয়েছেন বিসিবির এক কর্মকর্তা, যদিও সরাসরি কোনো নির্দেশ আসেনি। কেনিয়ার সুপার ৯০ লিগে খেলা সাকিব ২০২৪ সালের আগস্ট থেকে দেশের বাইরে।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/sports/cricket/news/shakibs-noc-requests-be-reviewed-now-govt-directives-4364126",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "Bangladesh beat India for Asian Youth Archery team bronze", "bn": "ভারতকে হারিয়ে এশিয়ান যুব আর্চারিতে দলগত ব্রোঞ্জ বাংলাদেশের"},
+        "s": {"en": "Abdur Rahman Alif, Sagor Islam and Abdulla Al Mohammad Rafi won the recurve men's team third-place match 4-2 in Sharjah. They had beaten Saudi Arabia in a shoot-off before losing 3-5 to Chinese Taipei in the semis.", "bn": "শারজায় রিকার্ভ ছেলেদের দলগত ইভেন্টে তৃতীয় স্থান নির্ধারণী ম্যাচে ৪-২ সেট পয়েন্টে জিতেছেন আবদুর রহমান আলিফ, সাগর ইসলাম ও আবদুল্লাহ আল মোহাম্মদ রাফি। এর আগে শুট-অফে সৌদি আরবকে হারালেও সেমিফাইনালে চাইনিজ তাইপের কাছে ৩-৫ এ হেরেছিলেন তাঁরা।"},
+        "src": "The Daily Star",
+        "url": "https://www.thedailystar.net/sports/more-sports/news/bangladesh-clinch-bronze-medal-asian-youth-archery-4364036",
+        "date": "2026-12-18"
+      },
+      {
+        "h": {"en": "Head hits 151 but New Zealand lead Australia by 46 in Adelaide", "bn": "হেডের ১৫১-র পরও অ্যাডিলেডে অস্ট্রেলিয়ার চেয়ে ৪৬ রানে এগিয়ে নিউজিল্যান্ড"},
+        "s": {"en": "Australia were all out for 363 on day three despite Travis Head's 151 and Josh Inglis's 99, with Nathan Smith taking 5-45. New Zealand closed on 25-0 in their second innings after the first Test in Perth was drawn.", "bn": "তৃতীয় দিনে ট্রাভিস হেডের ১৫১ ও জশ ইংলিসের ৯৯ রানের পরও অস্ট্রেলিয়া অলআউট হয় ৩৬৩ রানে; নাথান স্মিথ নেন ৪৫ রানে ৫ উইকেট। দিন শেষে দ্বিতীয় ইনিংসে বিনা উইকেটে ২৫ রান নিউজিল্যান্ডের; পার্থে প্রথম টেস্ট ড্র হয়েছিল।"},
+        "src": "Dhaka Tribune (AFP)",
+        "url": "https://www.dhakatribune.com/sport/cricket/428001/new-zealand-build-46-run-lead-over-australia",
+        "date": "2026-12-19"
+      },
+      {
+        "h": {"en": "Argentine court to rule Tuesday on Maradona medical negligence case", "bn": "ম্যারাডোনার মৃত্যুতে চিকিৎসা অবহেলা মামলার রায় মঙ্গলবার"},
+        "s": {"en": "Judges will decide on December 22 whether Maradona's medical team caused his 2020 death through negligence, in a retrial after the 2025 trial was annulled. Prosecutors seek up to 12 years for neurosurgeon Leopoldo Luque.", "bn": "২০২০ সালে ম্যারাডোনার মৃত্যুর জন্য চিকিৎসক দলের অবহেলা দায়ী কি না, সে বিষয়ে ২২ ডিসেম্বর রায় দেবেন বিচারকেরা; ২০২৫ সালের বিচার বাতিল হওয়ায় এটি পুনর্বিচার। স্নায়ুশল্যচিকিৎসক লিওপোলদো লুকের ১২ বছর পর্যন্ত কারাদণ্ড চেয়েছে রাষ্ট্রপক্ষ।"},
+        "src": "Dhaka Tribune (AFP)",
+        "url": "https://www.dhakatribune.com/sport/football/428002/was-maradona-killed-by-negligent-doctors",
+        "date": "2026-12-19"
+      }
+    ]
+  }
+}

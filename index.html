@@ -920,7 +920,7 @@ function doAct(a){
  else if(a==='backup'){closeSheet();location.hash='home';setTimeout(()=>$('#bfoot').scrollIntoView({behavior:'smooth'}),60)}
  else if(a==='avatar')$('#afile').click();
  else if(a==='lang'){const st=clone(S());st.lang=st.lang==='bn'?'en':'bn';put('settings',st);render();if(sheetMode==='settings')openSettings();toast(st.lang==='bn'?'ভাষা: বাংলা':'Language: English')}
- else if(a==='aibarta'){const l=document.createElement('a');l.href='https://claude.ai/artifact/E8PgRcjgdFg42MbpSm2HDg';l.target='_blank';l.rel='noopener noreferrer';document.body.appendChild(l);l.click();l.remove()}
+ else if(a==='aibarta'){closeSheet();location.href='aibarta/'}
  else if(a==='soon')toast('More features coming — just ask Claude to add one!');
 }
 function openQuick(){

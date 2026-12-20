@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Barta · এআই বার্তা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;600&family=Noto+Serif+Bengali:wght@600;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, trustworthy morning broadsheet; bilingual without fuss.
+IDEA: the front page of a printed Dhaka daily, refreshed every dawn.
+PICTURE: the lead story on each section page with a large engraved-style section emblem beside it.
+COLOUR and TYPE: newsprint white, ink black, flag red for the sun mark and rules, flag green as support; Newsreader + Public Sans, Noto Serif/Sans Bengali.
+LAYOUT: masthead, sticky section tabs, lead story + emblem, then a ruled multi-column grid of stories.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121413);--ink:light-dark(#141414,#ecebe7);--mute:light-dark(#5b5b5b,#a7a7a2);
+--rule:light-dark(#d9d9d6,#2f322f);--red:light-dark(#d21f1b,#ff5a4e);--green:light-dark(#006a4e,#3fbf8f);
+--chip:light-dark(#f3f3f1,#1d201e);
+--hf:"Newsreader",Georgia,serif;--bf:"Public Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[lang=bn]{--hf:"Noto Serif Bengali","Newsreader",serif;--bf:"Noto Sans Bengali","Public Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.mast{padding:22px 0 14px;border-bottom:3px double var(--ink)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 15px/1 var(--bf);background:none;color:var(--ink);border:0;padding:0 18px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.name{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px;text-align:center}
+.name svg{width:clamp(34px,6vw,54px);height:auto;flex:none}
+.name h1{font:800 clamp(38px,8vw,76px)/1 var(--hf);margin:0;letter-spacing:-.01em}
+.name h1 small{display:block;font:600 clamp(15px,2.2vw,20px)/1.4 "Noto Serif Bengali",serif;color:var(--mute);margin-top:6px}
+html[lang=bn] .name h1 small{font-family:"Newsreader",serif}
+.dateline{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;font:600 16px/1 var(--bf);padding:0 16px;min-height:50px;display:flex;align-items:center;border-bottom:3px solid transparent;color:var(--mute)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.tabs a.telco[aria-current=page],.tabs a.business[aria-current=page]{border-color:var(--green)}
+main{padding:28px 0 48px}
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+.kicker{font:600 14px/1.3 var(--bf);color:var(--red);margin:0 0 10px}
+.lead h2{font:800 clamp(30px,4.6vw,50px)/1.08 var(--hf);margin:0 0 14px;text-wrap:balance}
+html[lang=bn] .lead h2{line-height:1.3}
+.lead p.sum{font-size:17px;margin:0 0 14px;max-width:62ch}
+.meta{font-size:13.5px;color:var(--mute);display:flex;gap:6px 14px;flex-wrap:wrap}
+.meta a{color:var(--green);font-weight:600;text-underline-offset:3px}
+.emblem{aspect-ratio:5/4;width:100%;border-radius:4px;background:var(--chip);display:grid;place-items:center;overflow:hidden}
+.emblem svg{width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:0;margin-top:8px}
+.grid article{padding:22px 22px 22px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:640px){.grid article{padding:22px 24px;border-left:1px solid var(--rule)}.grid article:first-child{border-left:0;padding-left:0}}
+.grid h3{font:700 21px/1.25 var(--hf);margin:0 0 8px;text-wrap:balance}
+html[lang=bn] .grid h3{line-height:1.45}
+.grid p{margin:0 0 10px;font-size:16px}
+.state{padding:60px 0;text-align:center;color:var(--mute)}
+footer{border-top:3px double var(--ink);padding:22px 0 40px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:760px){.lead{grid-template-columns:1fr}.emblem{order:-1;aspect-ratio:16/9}}
+@media(max-width:600px){.grid article{padding-right:0}}
+@media(prefers-reduced-motion:no-preference){main.in .lead,main.in .grid{animation:rise .35s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="toprow">
+    <span><a href="../" style="font-weight:600;text-underline-offset:3px;margin-right:10px">← All In One</a><span id="tag">AI-compiled daily · Dhaka</span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="b-en" type="button" aria-pressed="true">English</button>
+      <button id="b-bn" type="button" aria-pressed="false">বাংলা</button>
+    </div>
+  </div>
+  <div class="name">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="6" fill="var(--green)"/><circle cx="27" cy="30" r="15" fill="var(--red)"/></svg>
+    <h1 id="title">AI Barta<small>এআই বার্তা</small></h1>
+  </div>
+  <div class="dateline"><span id="date"></span><span id="upd"></span></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><div class="scroll" id="tabs"></div></div></nav>
+<main class="wrap" id="main"><div class="state" id="state">Loading today's edition…</div></main>
+<footer><div class="wrap">
+  <p id="f1"></p>
+  <p id="f2"></p>
+</div></footer>
+<script>
+{
+const SECTIONS=[
+ {id:'top',en:'Top Stories',bn:'প্রধান খবর'},
+ {id:'business',en:'Business',bn:'বাণিজ্য'},
+ {id:'telco',en:'Telco',bn:'টেলিকম'},
+ {id:'tech',en:'Tech & AI',bn:'প্রযুক্তি ও এআই'},
+ {id:'world',en:'World',bn:'বিশ্ব'},
+ {id:'sports',en:'Sports',bn:'খেলা'}];
+const T={
+ en:{tag:'AI-compiled daily · Dhaka',load:"Loading today's edition…",err:'Today\'s edition could not be loaded. Please refresh in a moment.',empty:'No stories in this section today.',upd:'Updated',read:'Read at',
+  f1:'AI Barta is compiled automatically every morning: an AI agent reads public news sources, picks the most important stories and writes short summaries in English and Bangla.',
+  f2:'Summaries are AI-written and may contain errors. Always check the original report through the source link.'},
+ bn:{tag:'এআই সংকলিত দৈনিক · ঢাকা',load:'আজকের সংস্করণ আসছে…',err:'আজকের সংস্করণ লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।',empty:'আজ এই বিভাগে কোনো খবর নেই।',upd:'হালনাগাদ',read:'মূল খবর:',
+  f1:'এআই বার্তা প্রতিদিন সকালে স্বয়ংক্রিয়ভাবে তৈরি হয়: একটি এআই এজেন্ট বিভিন্ন সংবাদমাধ্যমের খবর পড়ে, গুরুত্বপূর্ণ খবর বেছে নিয়ে বাংলা ও ইংরেজিতে সংক্ষিপ্ত সারাংশ লেখে।',
+  f2:'সারাংশগুলো এআই-লিখিত, তাই ভুল থাকতে পারে। বিস্তারিত জানতে সবসময় সূত্রের লিংকে মূল প্রতিবেদন দেখে নিন।'}};
+const EMB={
+ top:'<circle cx="250" cy="190" r="92" fill="var(--red)"/><path d="M40 330 Q140 280 250 300 T460 290 V400 H40Z" fill="var(--green)" opacity=".9"/><path d="M40 350 Q160 310 260 330 T460 320" stroke="var(--bg)" stroke-width="4" fill="none" opacity=".6"/><g stroke="var(--ink)" stroke-width="3" opacity=".25"><path d="M70 80h120M70 100h90M310 80h120M340 100h90"/></g>',
+ business:'<g stroke="var(--rule)" stroke-width="2"><path d="M70 330H440M70 260H440M70 190H440M70 120H440"/></g><g fill="var(--green)"><rect x="95" y="250" width="44" height="80" rx="3"/><rect x="165" y="210" width="44" height="120" rx="3"/><rect x="235" y="230" width="44" height="100" rx="3"/><rect x="305" y="160" width="44" height="170" rx="3"/><rect x="375" y="120" width="44" height="210" rx="3"/></g><path d="M90 240 L185 190 L255 215 L325 140 L420 95" stroke="var(--red)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="420" cy="95" r="12" fill="var(--red)"/>',
+ telco:'<g fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round"><path d="M195 110a80 80 0 0 0 0 110"/><path d="M305 110a80 80 0 0 1 0 110"/><path d="M160 80a125 125 0 0 0 0 170" opacity=".6"/><path d="M340 80a125 125 0 0 1 0 170" opacity=".6"/></g><circle cx="250" cy="165" r="16" fill="var(--red)"/><path d="M250 175 L200 360 M250 175 L300 360 M215 300 H285 M228 245 H272 M207 330 L293 275 M293 330 L207 275" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="170" y="355" width="160" height="12" rx="6" fill="var(--green)"/>',
+ tech:'<rect x="160" y="110" width="180" height="180" rx="18" fill="var(--ink)"/><rect x="195" y="145" width="110" height="110" rx="8" fill="var(--green)"/><text x="250" y="216" text-anchor="middle" font-family="Newsreader,serif" font-weight="800" font-size="52" fill="var(--bg)">AI</text><g stroke="var(--red)" stroke-width="7" stroke-linecap="round"><path d="M195 110V70M235 110V70M275 110V70M315 110V70M195 290v40M235 290v40M275 290v40M315 290v40M160 145h-40M160 185h-40M160 225h-40M160 265h-40M340 145h40M340 185h40M340 225h40M340 265h40"/></g>',
+ world:'<circle cx="250" cy="200" r="130" fill="var(--green)"/><g fill="none" stroke="var(--bg)" stroke-width="4" opacity=".8"><ellipse cx="250" cy="200" rx="55" ry="130"/><path d="M120 200H380M135 140H365M135 260H365M250 70V330"/></g><path d="M190 120q30 -10 50 10t40 20q-10 30 -40 30t-40 30q-30 -10 -25 -40z" fill="var(--red)" opacity=".85"/>',
+ sports:'<circle cx="190" cy="230" r="85" fill="var(--red)"/><path d="M135 165q55 65 0 130M245 165q-55 65 0 130" stroke="var(--bg)" stroke-width="5" fill="none" stroke-dasharray="10 8"/><g fill="var(--ink)"><rect x="320" y="110" width="14" height="230" rx="5"/><rect x="355" y="110" width="14" height="230" rx="5"/><rect x="390" y="110" width="14" height="230" rx="5"/></g><g fill="var(--green)"><rect x="318" y="98" width="50" height="10" rx="4"/><rect x="356" y="98" width="50" height="10" rx="4"/></g><rect x="60" y="340" width="380" height="10" rx="5" fill="var(--green)"/>'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+let lang='en',data=null;
+try{const s=localStorage.getItem('aibarta-lang');if(s==='bn'||s==='en')lang=s}catch(e){}
+const cur=()=>{const h=location.hash.slice(1);return SECTIONS.some(s=>s.id===h)?h:'top'};
+const fmtDate=(iso,opt)=>{try{return new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB',Object.assign({timeZone:'Asia/Dhaka'},opt)).format(new Date(iso))}catch(e){return iso}};
+const pick=o=>o&&typeof o==='object'?(o[lang]||o.en||o.bn||''):o;
+function chrome(){
+ document.documentElement.lang=lang;
+ $('b-en').setAttribute('aria-pressed',lang==='en');$('b-bn').setAttribute('aria-pressed',lang==='bn');
+ $('title').innerHTML=lang==='en'?'AI Barta<small>এআই বার্তা</small>':'এআই বার্তা<small>AI Barta</small>';
+ $('tag').textContent=T[lang].tag;$('f1').textContent=T[lang].f1;$('f2').textContent=T[lang].f2;
+ const c=cur();
+ $('tabs').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}" class="${s.id}"${s.id===c?' aria-current="page"':''}>${esc(s[lang])}</a>`).join('');
+ if(data){
+  $('date').textContent=fmtDate(data.edition+'T06:00:00+06:00',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('upd').textContent=T[lang].upd+' '+fmtDate(data.updated,{hour:'numeric',minute:'2-digit'});
+ }
+}
+function meta(st){
+ const d=st.date?fmtDate(st.date+'T12:00:00+06:00',{day:'numeric',month:'short'}):'';
+ return `<div class="meta"><span>${esc(T[lang].read)} <a href="${esc(safeUrl(st.url))}" target="_blank" rel="noopener">${esc(st.src)}</a></span>${d?`<span>${esc(d)}</span>`:''}</div>`;
+}
+function render(){
+ chrome();
+ const m=$('main');
+ if(!data){return}
+ const id=cur(),sec=SECTIONS.find(s=>s.id===id),list=(data.sections&&data.sections[id])||[];
+ if(!list.length){m.innerHTML=`<div class="state">${esc(T[lang].empty)}</div>`;return}
+ const [lead,...rest]=list;
+ m.classList.remove('in');void m.offsetWidth;m.classList.add('in');
+ m.innerHTML=`<section class="lead" aria-labelledby="lead-h">
+   <div><p class="kicker">${esc(sec[lang])}</p><h2 id="lead-h">${esc(pick(lead.h))}</h2><p class="sum">${esc(pick(lead.s))}</p>${meta(lead)}</div>
+   <div class="emblem" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet">${EMB[id]}</svg></div>
+ </section>
+ <div class="grid">${rest.map(st=>`<article><h3>${esc(pick(st.h))}</h3><p>${esc(pick(st.s))}</p>${meta(st)}</article>`).join('')}</div>`;
+}
+function setLang(l){lang=l;try{localStorage.setItem('aibarta-lang',l)}catch(e){}render()}
+$('b-en').addEventListener('click',()=>setLang('en'));
+$('b-bn').addEventListener('click',()=>setLang('bn'));
+window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
+chrome();$('state').textContent=T[lang].load;
+fetch('news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(j=>{data=j;render()})
+ .catch(()=>{$('main').innerHTML=`<div class="state">${esc(T[lang].err)}</div>`});
+}
+</script>
+</body>
+</html>
